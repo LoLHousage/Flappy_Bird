@@ -30,11 +30,6 @@ namespace Flappy_Bird
             op.ShowDialog();
         }
 
-        private void Form1_Load(object sender, EventArgs e)
-        {
-            pictureBox1.BackColor = Color.FromArgb(78, 192, 202);
-        }
-
         private void button1_Click(object sender, EventArgs e)
         {
             Game ga = new Game();
