@@ -1,0 +1,177 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace Flappy_Bird
+{
+    public partial class Game : Form
+    {
+        int birdVelocity = 0; // Скорость птицы
+        int gravity = 1;
+        Image pipeImageUp;
+        Image pipeImageDown;
+        int maxPipes = 3;
+
+        // Списки для хранения труб
+        List<PictureBox> topPipes = new List<PictureBox>();
+        List<PictureBox> bottomPipes = new List<PictureBox>();
+
+
+        public Game()
+        {
+            InitializeComponent();
+            this.DoubleBuffered = true;
+            pictureBox_GameOver.Visible = false;
+            button1.Visible = false;
+            button2.Visible = false;
+            pipeImageUp = Properties.Resources.pipe_green_up;
+            pipeImageDown = Properties.Resources.pipe_green_down;
+            CreateInitialPipes();
+        }
+
+        private void Game_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Space)
+            {
+                birdVelocity = -8;
+            }
+            if (e.KeyCode == Keys.Escape)
+            {
+                Form1 f1 = new Form1();
+                this.Close();
+                f1.Show();
+            }
+        }
+
+        private void CreateInitialPipes()
+        {
+            Random rnd = new Random();
+            int spacing = 250; // Расстояние между трубами по горизонтали
+            int gap = 150;    
+
+            for (int i = 0; i < maxPipes; i++)
+            {
+                // Верхняя
+                PictureBox top = new PictureBox();
+                top.Image = pipeImageUp;
+                top.BackColor = Color.Transparent;
+                top.SizeMode = PictureBoxSizeMode.StretchImage;
+                top.Width = 60;
+                top.Left = this.ClientSize.Width + (i * spacing); 
+
+                // Нижняя
+                PictureBox bottom = new PictureBox();
+                bottom.Image = pipeImageDown;
+                bottom.BackColor = Color.Transparent;
+                bottom.SizeMode = PictureBoxSizeMode.StretchImage;
+                bottom.Width = 60;
+                bottom.Left = top.Left; 
+
+                // Задаем высоты 
+                SetPipeHeight(top, bottom, rnd, gap);
+
+                this.Controls.Add(top);
+                this.Controls.Add(bottom);
+                top.BringToFront();
+                bottom.BringToFront();
+
+                topPipes.Add(top);
+                bottomPipes.Add(bottom);
+            }
+        }
+
+        private void SetPipeHeight(PictureBox top, PictureBox bottom, Random rnd, int gap)
+        {
+            int minTopHeight = 65;
+            int maxTopHeight = this.ClientSize.Height - gap - minTopHeight - 50; // 50 - земля
+            int topHeight = rnd.Next(minTopHeight, maxTopHeight);
+
+            top.Top = 0;
+            top.Height = topHeight;
+
+            bottom.Top = topHeight + gap;
+            bottom.Height = this.ClientSize.Height - bottom.Top - 50;
+        }
+
+
+        private void timer1_Tick(object sender, EventArgs e)
+        {
+            birdVelocity += gravity;
+            pictureBox_bird.Top += birdVelocity;
+            if (pictureBox_bird.Top < 0)
+            {
+                pictureBox_bird.Top = 0;
+                birdVelocity = 0;
+            }
+
+            if (pictureBox_bird.Bottom >= this.ClientSize.Height - 50)
+            {
+                GameOver();
+            }
+
+            int groundSpeed = 5;
+            pictureBoxGround.Left -= groundSpeed;
+            if (pictureBoxGround.Right <= this.ClientSize.Width)
+            {
+                pictureBoxGround.Left = -5;
+            }
+
+            Random rnd = new Random();
+            int gap = 150;
+            int spacing = 250;
+
+
+            for (int i = 0; i < topPipes.Count; i++)
+            {
+                // Двигаем обе трубы
+                topPipes[i].Left -= 5;
+                bottomPipes[i].Left -= 5;
+
+                // Проверка на столкновение
+                if (pictureBox_bird.Bounds.IntersectsWith(topPipes[i].Bounds) || pictureBox_bird.Bounds.IntersectsWith(bottomPipes[i].Bounds))
+                {
+                    GameOver();
+                    return; // Выходим из метода, чтобы не продолжать цикл
+                }
+
+                if (topPipes[i].Left < -topPipes[i].Width)
+                {
+                    int maxRight = 0;
+                    for (int j = 0; j < topPipes.Count; j++)
+                    {
+                        if (topPipes[j].Left > maxRight)
+                            maxRight = topPipes[j].Left;
+                    }
+
+                    // Переносим трубу
+                    int newLeft = maxRight + spacing;
+                    topPipes[i].Left = newLeft;
+                    bottomPipes[i].Left = newLeft;
+
+                    // Меняем высоту
+                    SetPipeHeight(topPipes[i], bottomPipes[i], rnd, gap);
+                }
+            }
+
+        }
+        private void GameOver()
+        {
+            gameTimer.Stop();
+            pictureBox_GameOver.Visible = true;
+            button1.Visible = true;
+            button2.Visible = true;
+
+        }
+
+        private void Game_KeyUp(object sender, KeyEventArgs e)
+        {
+            gravity = 1;
+        }
+    }
+}
