@@ -103,9 +103,29 @@ namespace Flappy_Bird.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap bluebird_downflap {
+            get {
+                object obj = ResourceManager.GetObject("bluebird-downflap", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap bluebird_midflap {
             get {
                 object obj = ResourceManager.GetObject("bluebird-midflap", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap bluebird_upflap {
+            get {
+                object obj = ResourceManager.GetObject("bluebird-upflap", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }

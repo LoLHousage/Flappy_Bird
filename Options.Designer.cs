@@ -34,8 +34,8 @@
             this.label2 = new System.Windows.Forms.Label();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.pictureBox2 = new System.Windows.Forms.PictureBox();
-            this.radioButton1 = new System.Windows.Forms.RadioButton();
-            this.radioButton2 = new System.Windows.Forms.RadioButton();
+            this.radioButtonYellow = new System.Windows.Forms.RadioButton();
+            this.radioButtonBlue = new System.Windows.Forms.RadioButton();
             this.label3 = new System.Windows.Forms.Label();
             this.radioButton3 = new System.Windows.Forms.RadioButton();
             this.radioButton4 = new System.Windows.Forms.RadioButton();
@@ -109,31 +109,31 @@
             this.pictureBox2.TabIndex = 3;
             this.pictureBox2.TabStop = false;
             // 
-            // radioButton1
+            // radioButtonYellow
             // 
-            this.radioButton1.AutoSize = true;
-            this.radioButton1.BackColor = System.Drawing.Color.Transparent;
-            this.radioButton1.Font = new System.Drawing.Font("Impact", 15.75F);
-            this.radioButton1.Location = new System.Drawing.Point(420, 75);
-            this.radioButton1.Name = "radioButton1";
-            this.radioButton1.Size = new System.Drawing.Size(84, 30);
-            this.radioButton1.TabIndex = 4;
-            this.radioButton1.TabStop = true;
-            this.radioButton1.Text = "Yellow";
-            this.radioButton1.UseVisualStyleBackColor = false;
+            this.radioButtonYellow.AutoSize = true;
+            this.radioButtonYellow.BackColor = System.Drawing.Color.Transparent;
+            this.radioButtonYellow.Font = new System.Drawing.Font("Impact", 15.75F);
+            this.radioButtonYellow.Location = new System.Drawing.Point(420, 75);
+            this.radioButtonYellow.Name = "radioButtonYellow";
+            this.radioButtonYellow.Size = new System.Drawing.Size(84, 30);
+            this.radioButtonYellow.TabIndex = 4;
+            this.radioButtonYellow.TabStop = true;
+            this.radioButtonYellow.Text = "Yellow";
+            this.radioButtonYellow.UseVisualStyleBackColor = false;
             // 
-            // radioButton2
+            // radioButtonBlue
             // 
-            this.radioButton2.AutoSize = true;
-            this.radioButton2.BackColor = System.Drawing.Color.Transparent;
-            this.radioButton2.Font = new System.Drawing.Font("Impact", 15.75F);
-            this.radioButton2.Location = new System.Drawing.Point(420, 154);
-            this.radioButton2.Name = "radioButton2";
-            this.radioButton2.Size = new System.Drawing.Size(69, 30);
-            this.radioButton2.TabIndex = 4;
-            this.radioButton2.TabStop = true;
-            this.radioButton2.Text = "Blue";
-            this.radioButton2.UseVisualStyleBackColor = false;
+            this.radioButtonBlue.AutoSize = true;
+            this.radioButtonBlue.BackColor = System.Drawing.Color.Transparent;
+            this.radioButtonBlue.Font = new System.Drawing.Font("Impact", 15.75F);
+            this.radioButtonBlue.Location = new System.Drawing.Point(420, 154);
+            this.radioButtonBlue.Name = "radioButtonBlue";
+            this.radioButtonBlue.Size = new System.Drawing.Size(69, 30);
+            this.radioButtonBlue.TabIndex = 4;
+            this.radioButtonBlue.TabStop = true;
+            this.radioButtonBlue.Text = "Blue";
+            this.radioButtonBlue.UseVisualStyleBackColor = false;
             // 
             // label3
             // 
@@ -179,9 +179,9 @@
             this.BackgroundImage = global::Flappy_Bird.Properties.Resources.background_day67;
             this.ClientSize = new System.Drawing.Size(1135, 473);
             this.Controls.Add(this.radioButton4);
-            this.Controls.Add(this.radioButton2);
+            this.Controls.Add(this.radioButtonBlue);
             this.Controls.Add(this.radioButton3);
-            this.Controls.Add(this.radioButton1);
+            this.Controls.Add(this.radioButtonYellow);
             this.Controls.Add(this.pictureBox2);
             this.Controls.Add(this.pictureBox1);
             this.Controls.Add(this.button4);
@@ -212,8 +212,8 @@
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.PictureBox pictureBox1;
         private System.Windows.Forms.PictureBox pictureBox2;
-        private System.Windows.Forms.RadioButton radioButton1;
-        private System.Windows.Forms.RadioButton radioButton2;
+        private System.Windows.Forms.RadioButton radioButtonYellow;
+        private System.Windows.Forms.RadioButton radioButtonBlue;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.RadioButton radioButton3;
         private System.Windows.Forms.RadioButton radioButton4;

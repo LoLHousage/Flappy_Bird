@@ -7,12 +7,15 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static Flappy_Bird.Options;
 
 namespace Flappy_Bird
 {
     public partial class Game : Form
     {
-        
+        Image birdUp;
+        Image birdMid;
+        Image birdDown;
         int birdVelocity = 0; // Скорость птицы
         int gravity = 1;
         Image pipeImageUp;
@@ -27,6 +30,7 @@ namespace Flappy_Bird
         public Game()
         {
             InitializeComponent();
+            LoadBirdImages();
             this.DoubleBuffered = true;
             pictureBox_GameOver.Visible = false;
             button1.Visible = false;
@@ -50,6 +54,21 @@ namespace Flappy_Bird
                 Form1 f1 = new Form1();
                 this.Close();
                 f1.Show();
+            }
+        }
+        private void LoadBirdImages()
+        {
+            if (GameSettings.BirdColor == "Yellow")
+            {
+                birdUp = Properties.Resources.Image_1;
+                birdMid = Properties.Resources.Image_2;
+                birdDown = Properties.Resources.Image_3;
+            }
+            else
+            {
+                birdUp = Properties.Resources.bluebird_downflap;
+                birdMid = Properties.Resources.bluebird_midflap;
+                birdDown = Properties.Resources.bluebird_upflap;
             }
         }
 
@@ -108,14 +127,30 @@ namespace Flappy_Bird
         {
             birdVelocity += gravity;
             pictureBox_bird.Top += birdVelocity;
+            if (birdVelocity > 0)
+            {
+                pictureBox_bird.Image = birdDown;
+            }
+            else if (birdVelocity < 0)
+            {
+                pictureBox_bird.Image = birdUp;
+            }
+            else
+            {
+                pictureBox_bird.Image = birdMid;
+            }
+
             if (pictureBox_bird.Top < 0)
             {
                 pictureBox_bird.Top = 0;
                 birdVelocity = 0;
             }
+            int groundHeight = 52;
 
-            if (pictureBox_bird.Bottom >= this.ClientSize.Height - 50)
+            if (pictureBox_bird.Bottom >= this.ClientSize.Height - groundHeight)
             {
+                pictureBox_bird.Top = this.ClientSize.Height - groundHeight - pictureBox_bird.Height;
+                birdVelocity = 0;
                 GameOver();
                 return;
             }
@@ -169,8 +204,12 @@ namespace Flappy_Bird
         {
             gameTimer.Stop();
             pictureBox_GameOver.Visible = true;
+            pictureBox_GameOver.Parent = this;
+            pictureBox_GameOver.BringToFront();
             button1.Enabled = true;
+            button1.BringToFront();
             button2.Enabled = true;
+            button2.BringToFront();
             button1.Visible = true;
             button2.Visible = true;
 
@@ -201,6 +240,7 @@ namespace Flappy_Bird
                 this.Controls.Remove(pipe);
                 pipe.Dispose();
             }
+            LoadBirdImages();
             topPipes.Clear();
             bottomPipes.Clear();
             pictureBoxGround.Left = 0;

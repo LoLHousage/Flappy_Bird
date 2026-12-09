@@ -158,5 +158,11 @@
   <ItemGroup>
     <None Include="Resources\Back Button_0.png" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\bluebird-downflap.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\bluebird-upflap.png" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

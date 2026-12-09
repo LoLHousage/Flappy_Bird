@@ -58,7 +58,7 @@
             // pictureBox_bird
             // 
             this.pictureBox_bird.BackColor = System.Drawing.Color.Transparent;
-            this.pictureBox_bird.Image = global::Flappy_Bird.Properties.Resources.Image_22;
+            this.pictureBox_bird.Image = global::Flappy_Bird.Properties.Resources.Image_2;
             this.pictureBox_bird.Location = new System.Drawing.Point(134, 161);
             this.pictureBox_bird.Name = "pictureBox_bird";
             this.pictureBox_bird.Size = new System.Drawing.Size(39, 30);

@@ -12,17 +12,36 @@ namespace Flappy_Bird
 {
     public partial class Options : Form
     {
+        public static class GameSettings
+        {
+            public static string BirdColor = "Yellow";
+        }
         public Options()
         {
             InitializeComponent();
         }
         private void Options_Load(object sender, EventArgs e)
         {
-
+            if (GameSettings.BirdColor == "Yellow")
+            {
+                radioButtonYellow.Checked=true;
+            }
+            else
+            {
+                radioButtonBlue.Checked=true;
+            }
         }
 
         private void button4_Click(object sender, EventArgs e)
         {
+            if (radioButtonYellow.Checked)
+            {
+                GameSettings.BirdColor = "Yellow";
+            }
+            else if (radioButtonBlue.Checked)
+            {
+                GameSettings.BirdColor = "Blue";
+            }
             Form1 f1 = new Form1();
             this.Close();
             f1.Show();
