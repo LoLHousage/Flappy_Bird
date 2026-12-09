@@ -85,8 +85,8 @@
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
     </None>
     <Compile Include="Properties\Resources.Designer.cs">
-      <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
     <Compile Include="Properties\Settings.Designer.cs">
@@ -163,6 +163,15 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\bluebird-upflap.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\background_night.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\background_day67.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\background-day671.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

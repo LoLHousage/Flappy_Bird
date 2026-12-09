@@ -15,6 +15,7 @@ namespace Flappy_Bird
         public static class GameSettings
         {
             public static string BirdColor = "Yellow";
+            public static string Day = "Afternoon";
         }
         public Options()
         {
@@ -24,23 +25,41 @@ namespace Flappy_Bird
         {
             if (GameSettings.BirdColor == "Yellow")
             {
-                radioButtonYellow.Checked=true;
+                checkBoxYellow.Checked=true;
             }
             else
             {
-                radioButtonBlue.Checked=true;
+                checkBoxBlue.Checked=true;
+            }
+
+            if (GameSettings.Day == "Afternoon")
+            {
+                checkBoxAft.Checked = true;
+            }
+            else
+            {
+                checkBoxNig.Checked = true;
             }
         }
 
         private void button4_Click(object sender, EventArgs e)
         {
-            if (radioButtonYellow.Checked)
+            if (checkBoxYellow.Checked)
             {
                 GameSettings.BirdColor = "Yellow";
             }
-            else if (radioButtonBlue.Checked)
+            else if (checkBoxBlue.Checked)
             {
                 GameSettings.BirdColor = "Blue";
+            }
+            
+            if (checkBoxAft.Checked)
+            {
+                GameSettings.Day = "Afternoon";
+            }
+            else if (checkBoxNig.Checked)
+            {
+                GameSettings.Day = "Night";
             }
             Form1 f1 = new Form1();
             this.Close();
@@ -53,5 +72,22 @@ namespace Flappy_Bird
             float normalizedVolume = volumeValue / 10.0f;
         }
 
+        private void checkBoxYellow_CheckedChanged(object sender, EventArgs e)
+        {
+            if (checkBoxYellow.Checked)
+            {
+                checkBoxBlue.Checked = false;
+                GameSettings.BirdColor = "Yellow";
+            }
+        }
+
+        private void checkBoxBlue_CheckedChanged(object sender, EventArgs e)
+        {
+            if (checkBoxBlue.Checked)
+            {
+                checkBoxYellow.Checked = false;
+                GameSettings.BirdColor = "Blue";
+            }
+        }
     }
 }

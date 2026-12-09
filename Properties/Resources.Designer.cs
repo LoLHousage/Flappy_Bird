@@ -83,9 +83,29 @@ namespace Flappy_Bird.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap background_day67 {
+        internal static System.Drawing.Bitmap background_day671 {
             get {
-                object obj = ResourceManager.GetObject("background-day67", resourceCulture);
+                object obj = ResourceManager.GetObject("background-day671", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap background_day672 {
+            get {
+                object obj = ResourceManager.GetObject("background-day672", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap background_night {
+            get {
+                object obj = ResourceManager.GetObject("background_night", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }

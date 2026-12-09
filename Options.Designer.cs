@@ -34,11 +34,11 @@
             this.label2 = new System.Windows.Forms.Label();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.pictureBox2 = new System.Windows.Forms.PictureBox();
-            this.radioButtonYellow = new System.Windows.Forms.RadioButton();
-            this.radioButtonBlue = new System.Windows.Forms.RadioButton();
             this.label3 = new System.Windows.Forms.Label();
-            this.radioButton3 = new System.Windows.Forms.RadioButton();
-            this.radioButton4 = new System.Windows.Forms.RadioButton();
+            this.checkBoxAft = new System.Windows.Forms.CheckBox();
+            this.checkBoxNig = new System.Windows.Forms.CheckBox();
+            this.checkBoxYellow = new System.Windows.Forms.CheckBox();
+            this.checkBoxBlue = new System.Windows.Forms.CheckBox();
             ((System.ComponentModel.ISupportInitialize)(this.trackBar1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
@@ -81,7 +81,7 @@
             this.label2.AutoSize = true;
             this.label2.BackColor = System.Drawing.Color.Transparent;
             this.label2.Font = new System.Drawing.Font("Impact", 24F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.label2.Location = new System.Drawing.Point(381, 9);
+            this.label2.Location = new System.Drawing.Point(377, 9);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(75, 39);
             this.label2.TabIndex = 1;
@@ -91,7 +91,7 @@
             // 
             this.pictureBox1.BackColor = System.Drawing.Color.Transparent;
             this.pictureBox1.Image = global::Flappy_Bird.Properties.Resources.Image_21;
-            this.pictureBox1.Location = new System.Drawing.Point(302, 65);
+            this.pictureBox1.Location = new System.Drawing.Point(274, 78);
             this.pictureBox1.Name = "pictureBox1";
             this.pictureBox1.Size = new System.Drawing.Size(87, 50);
             this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
@@ -102,91 +102,93 @@
             // 
             this.pictureBox2.BackColor = System.Drawing.Color.Transparent;
             this.pictureBox2.Image = global::Flappy_Bird.Properties.Resources.bluebird_midflap;
-            this.pictureBox2.Location = new System.Drawing.Point(302, 144);
+            this.pictureBox2.Location = new System.Drawing.Point(274, 157);
             this.pictureBox2.Name = "pictureBox2";
             this.pictureBox2.Size = new System.Drawing.Size(87, 50);
             this.pictureBox2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pictureBox2.TabIndex = 3;
             this.pictureBox2.TabStop = false;
             // 
-            // radioButtonYellow
-            // 
-            this.radioButtonYellow.AutoSize = true;
-            this.radioButtonYellow.BackColor = System.Drawing.Color.Transparent;
-            this.radioButtonYellow.Font = new System.Drawing.Font("Impact", 15.75F);
-            this.radioButtonYellow.Location = new System.Drawing.Point(420, 75);
-            this.radioButtonYellow.Name = "radioButtonYellow";
-            this.radioButtonYellow.Size = new System.Drawing.Size(84, 30);
-            this.radioButtonYellow.TabIndex = 4;
-            this.radioButtonYellow.TabStop = true;
-            this.radioButtonYellow.Text = "Yellow";
-            this.radioButtonYellow.UseVisualStyleBackColor = false;
-            // 
-            // radioButtonBlue
-            // 
-            this.radioButtonBlue.AutoSize = true;
-            this.radioButtonBlue.BackColor = System.Drawing.Color.Transparent;
-            this.radioButtonBlue.Font = new System.Drawing.Font("Impact", 15.75F);
-            this.radioButtonBlue.Location = new System.Drawing.Point(420, 154);
-            this.radioButtonBlue.Name = "radioButtonBlue";
-            this.radioButtonBlue.Size = new System.Drawing.Size(69, 30);
-            this.radioButtonBlue.TabIndex = 4;
-            this.radioButtonBlue.TabStop = true;
-            this.radioButtonBlue.Text = "Blue";
-            this.radioButtonBlue.UseVisualStyleBackColor = false;
-            // 
             // label3
             // 
             this.label3.AutoSize = true;
             this.label3.BackColor = System.Drawing.Color.Transparent;
             this.label3.Font = new System.Drawing.Font("Impact", 24F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.label3.Location = new System.Drawing.Point(633, 9);
+            this.label3.Location = new System.Drawing.Point(669, 9);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(85, 39);
             this.label3.TabIndex = 1;
             this.label3.Text = "Time";
             // 
-            // radioButton3
+            // checkBoxAft
             // 
-            this.radioButton3.AutoSize = true;
-            this.radioButton3.BackColor = System.Drawing.Color.Transparent;
-            this.radioButton3.Font = new System.Drawing.Font("Impact", 15.75F);
-            this.radioButton3.Location = new System.Drawing.Point(634, 75);
-            this.radioButton3.Name = "radioButton3";
-            this.radioButton3.Size = new System.Drawing.Size(115, 30);
-            this.radioButton3.TabIndex = 4;
-            this.radioButton3.TabStop = true;
-            this.radioButton3.Text = "Afternoon";
-            this.radioButton3.UseVisualStyleBackColor = false;
+            this.checkBoxAft.AutoSize = true;
+            this.checkBoxAft.BackColor = System.Drawing.Color.Transparent;
+            this.checkBoxAft.Checked = true;
+            this.checkBoxAft.CheckState = System.Windows.Forms.CheckState.Checked;
+            this.checkBoxAft.Font = new System.Drawing.Font("Impact", 15.75F);
+            this.checkBoxAft.Location = new System.Drawing.Point(676, 87);
+            this.checkBoxAft.Name = "checkBoxAft";
+            this.checkBoxAft.Size = new System.Drawing.Size(116, 30);
+            this.checkBoxAft.TabIndex = 6;
+            this.checkBoxAft.Text = "Afternoon";
+            this.checkBoxAft.UseVisualStyleBackColor = false;
             // 
-            // radioButton4
+            // checkBoxNig
             // 
-            this.radioButton4.AutoSize = true;
-            this.radioButton4.BackColor = System.Drawing.Color.Transparent;
-            this.radioButton4.Font = new System.Drawing.Font("Impact", 15.75F);
-            this.radioButton4.Location = new System.Drawing.Point(634, 154);
-            this.radioButton4.Name = "radioButton4";
-            this.radioButton4.Size = new System.Drawing.Size(74, 30);
-            this.radioButton4.TabIndex = 4;
-            this.radioButton4.TabStop = true;
-            this.radioButton4.Text = "Night";
-            this.radioButton4.UseVisualStyleBackColor = false;
+            this.checkBoxNig.AutoSize = true;
+            this.checkBoxNig.BackColor = System.Drawing.Color.Transparent;
+            this.checkBoxNig.Font = new System.Drawing.Font("Impact", 15.75F);
+            this.checkBoxNig.Location = new System.Drawing.Point(676, 166);
+            this.checkBoxNig.Name = "checkBoxNig";
+            this.checkBoxNig.Size = new System.Drawing.Size(75, 30);
+            this.checkBoxNig.TabIndex = 6;
+            this.checkBoxNig.Text = "Night";
+            this.checkBoxNig.UseVisualStyleBackColor = false;
+            // 
+            // checkBoxYellow
+            // 
+            this.checkBoxYellow.AutoSize = true;
+            this.checkBoxYellow.BackColor = System.Drawing.Color.Transparent;
+            this.checkBoxYellow.Checked = true;
+            this.checkBoxYellow.CheckState = System.Windows.Forms.CheckState.Checked;
+            this.checkBoxYellow.Font = new System.Drawing.Font("Impact", 15.75F);
+            this.checkBoxYellow.Location = new System.Drawing.Point(384, 87);
+            this.checkBoxYellow.Name = "checkBoxYellow";
+            this.checkBoxYellow.Size = new System.Drawing.Size(85, 30);
+            this.checkBoxYellow.TabIndex = 6;
+            this.checkBoxYellow.Text = "Yellow";
+            this.checkBoxYellow.UseVisualStyleBackColor = false;
+            this.checkBoxYellow.CheckedChanged += new System.EventHandler(this.checkBoxYellow_CheckedChanged);
+            // 
+            // checkBoxBlue
+            // 
+            this.checkBoxBlue.AutoSize = true;
+            this.checkBoxBlue.BackColor = System.Drawing.Color.Transparent;
+            this.checkBoxBlue.Font = new System.Drawing.Font("Impact", 15.75F);
+            this.checkBoxBlue.Location = new System.Drawing.Point(384, 166);
+            this.checkBoxBlue.Name = "checkBoxBlue";
+            this.checkBoxBlue.Size = new System.Drawing.Size(70, 30);
+            this.checkBoxBlue.TabIndex = 6;
+            this.checkBoxBlue.Text = "Blue";
+            this.checkBoxBlue.UseVisualStyleBackColor = false;
+            this.checkBoxBlue.CheckedChanged += new System.EventHandler(this.checkBoxBlue_CheckedChanged);
             // 
             // Options
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackgroundImage = global::Flappy_Bird.Properties.Resources.background_day67;
+            this.BackgroundImage = global::Flappy_Bird.Properties.Resources.background_day672;
             this.ClientSize = new System.Drawing.Size(1135, 473);
-            this.Controls.Add(this.radioButton4);
-            this.Controls.Add(this.radioButtonBlue);
-            this.Controls.Add(this.radioButton3);
-            this.Controls.Add(this.radioButtonYellow);
-            this.Controls.Add(this.pictureBox2);
-            this.Controls.Add(this.pictureBox1);
-            this.Controls.Add(this.button4);
-            this.Controls.Add(this.label3);
             this.Controls.Add(this.label2);
+            this.Controls.Add(this.pictureBox1);
+            this.Controls.Add(this.pictureBox2);
+            this.Controls.Add(this.checkBoxBlue);
+            this.Controls.Add(this.checkBoxNig);
+            this.Controls.Add(this.checkBoxYellow);
+            this.Controls.Add(this.checkBoxAft);
+            this.Controls.Add(this.label3);
+            this.Controls.Add(this.button4);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.trackBar1);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
@@ -212,10 +214,10 @@
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.PictureBox pictureBox1;
         private System.Windows.Forms.PictureBox pictureBox2;
-        private System.Windows.Forms.RadioButton radioButtonYellow;
-        private System.Windows.Forms.RadioButton radioButtonBlue;
         private System.Windows.Forms.Label label3;
-        private System.Windows.Forms.RadioButton radioButton3;
-        private System.Windows.Forms.RadioButton radioButton4;
+        private System.Windows.Forms.CheckBox checkBoxAft;
+        private System.Windows.Forms.CheckBox checkBoxNig;
+        private System.Windows.Forms.CheckBox checkBoxYellow;
+        private System.Windows.Forms.CheckBox checkBoxBlue;
     }
 }

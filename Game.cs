@@ -16,7 +16,8 @@ namespace Flappy_Bird
         Image birdUp;
         Image birdMid;
         Image birdDown;
-        int birdVelocity = 0; // Скорость птицы
+        int birdVelocity = 0;
+        int score = 0;
         int gravity = 1;
         Image pipeImageUp;
         Image pipeImageDown;
@@ -29,7 +30,16 @@ namespace Flappy_Bird
         
         public Game()
         {
+            
             InitializeComponent();
+            if (GameSettings.Day == "Afternoon")
+            {
+                this.BackgroundImage = Properties.Resources.background_day672;
+            }
+            else
+            {
+                this.BackgroundImage = Properties.Resources.background_night;
+            }
             LoadBirdImages();
             this.DoubleBuffered = true;
             pictureBox_GameOver.Visible = false;
@@ -106,6 +116,8 @@ namespace Flappy_Bird
 
                 topPipes.Add(top);
                 bottomPipes.Add(bottom);
+                top.Tag= false;
+                bottom.Tag = false;
             }
         }
 
@@ -127,6 +139,7 @@ namespace Flappy_Bird
         {
             birdVelocity += gravity;
             pictureBox_bird.Top += birdVelocity;
+            lblScore.BringToFront();
             if (birdVelocity > 0)
             {
                 pictureBox_bird.Image = birdDown;
@@ -173,6 +186,14 @@ namespace Flappy_Bird
                 topPipes[i].Left -= 5;
                 bottomPipes[i].Left -= 5;
 
+                if (pictureBox_bird.Left > topPipes[i].Right && (bool)topPipes[i].Tag == false)
+                {
+                    score++;
+                    lblScore.Text = score.ToString();
+                    topPipes[i].Tag = true;
+                    bottomPipes[i].Tag = true;
+                }
+
                 // Проверка на столкновение
                 if (pictureBox_bird.Bounds.IntersectsWith(topPipes[i].Bounds) || pictureBox_bird.Bounds.IntersectsWith(bottomPipes[i].Bounds))
                 {
@@ -193,6 +214,8 @@ namespace Flappy_Bird
                     int newLeft = maxRight + spacing;
                     topPipes[i].Left = newLeft;
                     bottomPipes[i].Left = newLeft;
+                    topPipes[i].Tag = false;
+                    bottomPipes[i].Tag = false;
 
                     // Меняем высоту
                     SetPipeHeight(topPipes[i], bottomPipes[i], rnd, gap);
@@ -203,6 +226,26 @@ namespace Flappy_Bird
         private void GameOver()
         {
             gameTimer.Stop();
+            pictureBox_GameOver.Left = (this.ClientSize.Width - pictureBox_GameOver.Width) / 2;
+            if (score <= 5)
+            {
+                label3.Text = "Очень плохо брат!";
+            }
+            else if (score <= 10)
+            {
+                label3.Text = "Неплохо брат!";
+            }
+            else 
+            {
+                label3.Text = "Да ты легенда брат!";
+            }
+            lblres.Left = (this.ClientSize.Width - lblres.Width) / 2;
+            label2.Left = (this.ClientSize.Width - label2.Width) / 2;
+            label3.Left = (this.ClientSize.Width - label3.Width) / 2;
+            lblres.Visible = true;
+            label2.Text = score.ToString();
+            label2.Visible = true;
+            label3.Visible = true;
             pictureBox_GameOver.Visible = true;
             pictureBox_GameOver.Parent = this;
             pictureBox_GameOver.BringToFront();
@@ -227,6 +270,11 @@ namespace Flappy_Bird
             button2.Enabled=false;
             button1.Visible=false;
             button2.Visible=false;
+            score = 0;
+            lblScore.Text = score.ToString();
+            lblres.Visible = false;
+            label2.Visible = false;
+            label3.Visible = false;
             pictureBox_bird.Top = this.ClientSize.Height / 2;
             pictureBox_bird.Left = 100;
             birdVelocity = 0;
@@ -254,5 +302,6 @@ namespace Flappy_Bird
             this.Close();
             f1.Show();
         }
+
     }
 }

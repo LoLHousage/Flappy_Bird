@@ -81,7 +81,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackgroundImage = global::Flappy_Bird.Properties.Resources.background_day67;
+            this.BackgroundImage = global::Flappy_Bird.Properties.Resources.background_day672;
             this.ClientSize = new System.Drawing.Size(1135, 473);
             this.Controls.Add(this.pictureBox1);
             this.Controls.Add(this.button3);
