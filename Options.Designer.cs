@@ -57,6 +57,7 @@
             // label1
             // 
             this.label1.AutoSize = true;
+            this.label1.BackColor = System.Drawing.Color.Transparent;
             this.label1.Font = new System.Drawing.Font("Impact", 24F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.label1.Location = new System.Drawing.Point(469, 260);
             this.label1.Name = "label1";
@@ -66,17 +67,19 @@
             // 
             // button4
             // 
+            this.button4.BackColor = System.Drawing.Color.Transparent;
             this.button4.Image = global::Flappy_Bird.Properties.Resources.Exit_Button_0;
             this.button4.Location = new System.Drawing.Point(489, 379);
             this.button4.Name = "button4";
             this.button4.Size = new System.Drawing.Size(179, 82);
             this.button4.TabIndex = 2;
-            this.button4.UseVisualStyleBackColor = true;
+            this.button4.UseVisualStyleBackColor = false;
             this.button4.Click += new System.EventHandler(this.button4_Click);
             // 
             // label2
             // 
             this.label2.AutoSize = true;
+            this.label2.BackColor = System.Drawing.Color.Transparent;
             this.label2.Font = new System.Drawing.Font("Impact", 24F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.label2.Location = new System.Drawing.Point(381, 9);
             this.label2.Name = "label2";
@@ -86,6 +89,7 @@
             // 
             // pictureBox1
             // 
+            this.pictureBox1.BackColor = System.Drawing.Color.Transparent;
             this.pictureBox1.Image = global::Flappy_Bird.Properties.Resources.Image_21;
             this.pictureBox1.Location = new System.Drawing.Point(302, 65);
             this.pictureBox1.Name = "pictureBox1";
@@ -96,6 +100,7 @@
             // 
             // pictureBox2
             // 
+            this.pictureBox2.BackColor = System.Drawing.Color.Transparent;
             this.pictureBox2.Image = global::Flappy_Bird.Properties.Resources.bluebird_midflap;
             this.pictureBox2.Location = new System.Drawing.Point(302, 144);
             this.pictureBox2.Name = "pictureBox2";
@@ -107,6 +112,7 @@
             // radioButton1
             // 
             this.radioButton1.AutoSize = true;
+            this.radioButton1.BackColor = System.Drawing.Color.Transparent;
             this.radioButton1.Font = new System.Drawing.Font("Impact", 15.75F);
             this.radioButton1.Location = new System.Drawing.Point(420, 75);
             this.radioButton1.Name = "radioButton1";
@@ -114,11 +120,12 @@
             this.radioButton1.TabIndex = 4;
             this.radioButton1.TabStop = true;
             this.radioButton1.Text = "Yellow";
-            this.radioButton1.UseVisualStyleBackColor = true;
+            this.radioButton1.UseVisualStyleBackColor = false;
             // 
             // radioButton2
             // 
             this.radioButton2.AutoSize = true;
+            this.radioButton2.BackColor = System.Drawing.Color.Transparent;
             this.radioButton2.Font = new System.Drawing.Font("Impact", 15.75F);
             this.radioButton2.Location = new System.Drawing.Point(420, 154);
             this.radioButton2.Name = "radioButton2";
@@ -126,11 +133,12 @@
             this.radioButton2.TabIndex = 4;
             this.radioButton2.TabStop = true;
             this.radioButton2.Text = "Blue";
-            this.radioButton2.UseVisualStyleBackColor = true;
+            this.radioButton2.UseVisualStyleBackColor = false;
             // 
             // label3
             // 
             this.label3.AutoSize = true;
+            this.label3.BackColor = System.Drawing.Color.Transparent;
             this.label3.Font = new System.Drawing.Font("Impact", 24F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.label3.Location = new System.Drawing.Point(633, 9);
             this.label3.Name = "label3";
@@ -141,6 +149,7 @@
             // radioButton3
             // 
             this.radioButton3.AutoSize = true;
+            this.radioButton3.BackColor = System.Drawing.Color.Transparent;
             this.radioButton3.Font = new System.Drawing.Font("Impact", 15.75F);
             this.radioButton3.Location = new System.Drawing.Point(634, 75);
             this.radioButton3.Name = "radioButton3";
@@ -148,11 +157,12 @@
             this.radioButton3.TabIndex = 4;
             this.radioButton3.TabStop = true;
             this.radioButton3.Text = "Afternoon";
-            this.radioButton3.UseVisualStyleBackColor = true;
+            this.radioButton3.UseVisualStyleBackColor = false;
             // 
             // radioButton4
             // 
             this.radioButton4.AutoSize = true;
+            this.radioButton4.BackColor = System.Drawing.Color.Transparent;
             this.radioButton4.Font = new System.Drawing.Font("Impact", 15.75F);
             this.radioButton4.Location = new System.Drawing.Point(634, 154);
             this.radioButton4.Name = "radioButton4";
@@ -160,7 +170,7 @@
             this.radioButton4.TabIndex = 4;
             this.radioButton4.TabStop = true;
             this.radioButton4.Text = "Night";
-            this.radioButton4.UseVisualStyleBackColor = true;
+            this.radioButton4.UseVisualStyleBackColor = false;
             // 
             // Options
             // 

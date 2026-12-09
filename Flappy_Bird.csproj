@@ -155,5 +155,8 @@
   <ItemGroup>
     <None Include="Resources\gameover.png" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Back Button_0.png" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

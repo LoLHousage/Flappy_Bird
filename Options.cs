@@ -18,15 +18,7 @@ namespace Flappy_Bird
         }
         private void Options_Load(object sender, EventArgs e)
         {
-            label1.BackColor = Color.FromArgb(78, 192, 202);
-            pictureBox1.BackColor = Color.FromArgb(78, 192, 202);
-            pictureBox2.BackColor = Color.FromArgb(78, 192, 202);
-            radioButton1.BackColor = Color.FromArgb(78, 192, 202);
-            radioButton2.BackColor = Color.FromArgb(78, 192, 202);
-            radioButton3.BackColor = Color.FromArgb(78, 192, 202);
-            radioButton4.BackColor = Color.FromArgb(78, 192, 202);
-            label2.BackColor = Color.FromArgb(78, 192, 202);
-            label3.BackColor = Color.FromArgb(78, 192, 202);
+
         }
 
         private void button4_Click(object sender, EventArgs e)

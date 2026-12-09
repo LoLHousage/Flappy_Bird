@@ -12,6 +12,7 @@ namespace Flappy_Bird
 {
     public partial class Game : Form
     {
+        
         int birdVelocity = 0; // Скорость птицы
         int gravity = 1;
         Image pipeImageUp;
@@ -22,7 +23,7 @@ namespace Flappy_Bird
         List<PictureBox> topPipes = new List<PictureBox>();
         List<PictureBox> bottomPipes = new List<PictureBox>();
 
-
+        
         public Game()
         {
             InitializeComponent();
@@ -30,6 +31,8 @@ namespace Flappy_Bird
             pictureBox_GameOver.Visible = false;
             button1.Visible = false;
             button2.Visible = false;
+            pictureBox_bird.Top = this.ClientSize.Height / 2;
+            pictureBox_bird.Left = 100;
             pipeImageUp = Properties.Resources.pipe_green_up;
             pipeImageDown = Properties.Resources.pipe_green_down;
             CreateInitialPipes();
@@ -37,6 +40,7 @@ namespace Flappy_Bird
 
         private void Game_KeyDown(object sender, KeyEventArgs e)
         {
+        
             if (e.KeyCode == Keys.Space)
             {
                 birdVelocity = -8;
@@ -113,6 +117,7 @@ namespace Flappy_Bird
             if (pictureBox_bird.Bottom >= this.ClientSize.Height - 50)
             {
                 GameOver();
+                return;
             }
 
             int groundSpeed = 5;
@@ -164,6 +169,8 @@ namespace Flappy_Bird
         {
             gameTimer.Stop();
             pictureBox_GameOver.Visible = true;
+            button1.Enabled = true;
+            button2.Enabled = true;
             button1.Visible = true;
             button2.Visible = true;
 
@@ -172,6 +179,40 @@ namespace Flappy_Bird
         private void Game_KeyUp(object sender, KeyEventArgs e)
         {
             gravity = 1;
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            pictureBox_GameOver.Visible=false;
+            button1.Enabled=false;
+            button2.Enabled=false;
+            button1.Visible=false;
+            button2.Visible=false;
+            pictureBox_bird.Top = this.ClientSize.Height / 2;
+            pictureBox_bird.Left = 100;
+            birdVelocity = 0;
+            foreach (var pipe in topPipes)
+            {
+                this.Controls.Remove(pipe);
+                pipe.Dispose();
+            }
+            foreach (var pipe in bottomPipes)
+            {
+                this.Controls.Remove(pipe);
+                pipe.Dispose();
+            }
+            topPipes.Clear();
+            bottomPipes.Clear();
+            pictureBoxGround.Left = 0;
+            CreateInitialPipes();
+            gameTimer.Start();
+        }
+
+        private void button2_Click(object sender, EventArgs e)
+        {
+            Form1 f1 = new Form1();
+            this.Close();
+            f1.Show();
         }
     }
 }
