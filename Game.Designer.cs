@@ -39,9 +39,11 @@
             this.lblres = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
+            this.pictureBoxMessage = new System.Windows.Forms.PictureBox();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBoxGround)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox_bird)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox_GameOver)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBoxMessage)).BeginInit();
             this.SuspendLayout();
             // 
             // gameTimer
@@ -155,6 +157,19 @@
             this.label3.TabIndex = 5;
             this.label3.Visible = false;
             // 
+            // pictureBoxMessage
+            // 
+            this.pictureBoxMessage.BackColor = System.Drawing.Color.Transparent;
+            this.pictureBoxMessage.Image = global::Flappy_Bird.Properties.Resources.message;
+            this.pictureBoxMessage.Location = new System.Drawing.Point(0, 0);
+            this.pictureBoxMessage.Name = "pictureBoxMessage";
+            this.pictureBoxMessage.Size = new System.Drawing.Size(609, 415);
+            this.pictureBoxMessage.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBoxMessage.TabIndex = 6;
+            this.pictureBoxMessage.TabStop = false;
+            this.pictureBoxMessage.Visible = false;
+            this.pictureBoxMessage.Click += new System.EventHandler(this.pictureBoxMessage_Click);
+            // 
             // Game
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -162,6 +177,7 @@
             this.BackgroundImage = global::Flappy_Bird.Properties.Resources.background_day672;
             this.ClientSize = new System.Drawing.Size(609, 473);
             this.ControlBox = false;
+            this.Controls.Add(this.pictureBoxMessage);
             this.Controls.Add(this.label3);
             this.Controls.Add(this.label2);
             this.Controls.Add(this.lblres);
@@ -179,9 +195,11 @@
             this.Text = "Game";
             this.KeyDown += new System.Windows.Forms.KeyEventHandler(this.Game_KeyDown);
             this.KeyUp += new System.Windows.Forms.KeyEventHandler(this.Game_KeyUp);
+            this.MouseDown += new System.Windows.Forms.MouseEventHandler(this.Game_MouseDown);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBoxGround)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox_bird)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox_GameOver)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBoxMessage)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -199,5 +217,6 @@
         private System.Windows.Forms.Label lblres;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Label label3;
+        private System.Windows.Forms.PictureBox pictureBoxMessage;
     }
 }

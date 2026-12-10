@@ -16,6 +16,7 @@ namespace Flappy_Bird
         Image birdUp;
         Image birdMid;
         Image birdDown;
+        bool IsGameStarted = false;
         int birdVelocity = 0;
         int score = 0;
         int gravity = 1;
@@ -40,6 +41,7 @@ namespace Flappy_Bird
                 this.BackgroundImage = Properties.Resources.background_night;
             }
             LoadBirdImages();
+            this.MouseDown += new MouseEventHandler(Game_MouseDown);
             this.DoubleBuffered = true;
             pictureBox_GameOver.Visible = false;
             button1.Visible = false;
@@ -49,6 +51,29 @@ namespace Flappy_Bird
             pipeImageUp = Properties.Resources.pipe_green_up;
             pipeImageDown = Properties.Resources.pipe_green_down;
             CreateInitialPipes();
+            pictureBoxMessage.Visible = true;
+            pictureBoxMessage.BringToFront();
+            IsGameStarted = false;
+            gameTimer.Stop();
+        }
+        private void Game_MouseDown(object sender, MouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Left)
+            {
+                if (!IsGameStarted)
+                {
+                    IsGameStarted = true;
+                    pictureBoxMessage.Visible = false;
+                    this.ActiveControl = null;
+                    gameTimer.Start();
+                    birdVelocity = -8;
+                }
+                else
+                {
+
+                    birdVelocity = -8;
+                }
+            }
         }
 
         private void Game_KeyDown(object sender, KeyEventArgs e)
@@ -56,7 +81,18 @@ namespace Flappy_Bird
         
             if (e.KeyCode == Keys.Space)
             {
-                birdVelocity = -8;
+                if (!IsGameStarted)
+                {
+                    IsGameStarted = true;
+                    pictureBoxMessage.Visible = false;
+                    this.ActiveControl = null;
+                    gameTimer.Start();
+                    birdVelocity = -8;
+                }
+                else 
+                { 
+                    birdVelocity = -8;
+                }
             }
             if (e.KeyCode == Keys.Escape)
             {
@@ -226,11 +262,11 @@ namespace Flappy_Bird
         {
             gameTimer.Stop();
             pictureBox_GameOver.Left = (this.ClientSize.Width - pictureBox_GameOver.Width) / 2;
-            if (score <= 5)
+            if (score < 5)
             {
                 label3.Text = "Очень плохо брат!";
             }
-            else if (score <= 10)
+            else if (score < 10)
             {
                 label3.Text = "Неплохо брат!";
             }
@@ -309,5 +345,13 @@ namespace Flappy_Bird
             f1.Show();
         }
 
+        private void pictureBoxMessage_Click(object sender, EventArgs e)
+        {
+            IsGameStarted = true;
+            pictureBoxMessage.Visible = false;
+            this.ActiveControl = null;
+            gameTimer.Start();
+            birdVelocity = -8;
+        }
     }
 }
