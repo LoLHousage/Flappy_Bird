@@ -133,6 +133,7 @@
             this.checkBoxAft.TabIndex = 6;
             this.checkBoxAft.Text = "Afternoon";
             this.checkBoxAft.UseVisualStyleBackColor = false;
+            this.checkBoxAft.CheckedChanged += new System.EventHandler(this.checkBoxAft_CheckedChanged);
             // 
             // checkBoxNig
             // 
@@ -145,6 +146,7 @@
             this.checkBoxNig.TabIndex = 6;
             this.checkBoxNig.Text = "Night";
             this.checkBoxNig.UseVisualStyleBackColor = false;
+            this.checkBoxNig.CheckedChanged += new System.EventHandler(this.checkBoxNig_CheckedChanged);
             // 
             // checkBoxYellow
             // 

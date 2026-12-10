@@ -119,11 +119,11 @@
             this.lblres.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.lblres.AutoSize = true;
             this.lblres.BackColor = System.Drawing.Color.Transparent;
-            this.lblres.Font = new System.Drawing.Font("Impact", 24F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.lblres.Font = new System.Drawing.Font("Impact", 27.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.lblres.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(0)))));
-            this.lblres.Location = new System.Drawing.Point(186, 90);
+            this.lblres.Location = new System.Drawing.Point(167, 90);
             this.lblres.Name = "lblres";
-            this.lblres.Size = new System.Drawing.Size(236, 39);
+            this.lblres.Size = new System.Drawing.Size(275, 45);
             this.lblres.TabIndex = 5;
             this.lblres.Text = "Твой результат:";
             this.lblres.Visible = false;

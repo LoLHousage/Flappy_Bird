@@ -8,6 +8,7 @@ using System.Reflection.Emit;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static Flappy_Bird.Options;
 
 namespace Flappy_Bird
 {
@@ -16,6 +17,14 @@ namespace Flappy_Bird
         public Form1()
         {
             InitializeComponent();
+            if (GameSettings.Day == "Afternoon")
+            {
+                this.BackgroundImage = Properties.Resources.background_day672;
+            }
+            else if (GameSettings.Day == "Night")
+            {
+                this.BackgroundImage = Properties.Resources.background_night;
+            }
         }
 
         private void button3_Click(object sender, EventArgs e)

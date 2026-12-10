@@ -35,10 +35,12 @@ namespace Flappy_Bird
             if (GameSettings.Day == "Afternoon")
             {
                 checkBoxAft.Checked = true;
+                this.BackgroundImage = Properties.Resources.background_day672;
             }
             else
             {
                 checkBoxNig.Checked = true;
+                this.BackgroundImage = Properties.Resources.background_night;
             }
         }
 
@@ -60,6 +62,16 @@ namespace Flappy_Bird
             else if (checkBoxNig.Checked)
             {
                 GameSettings.Day = "Night";
+            }
+            if (checkBoxYellow.Checked == false && checkBoxBlue.Checked == false)
+            {
+                MessageBox.Show("НЕ ВЫБРАН ЦВЕТ ПТИЧКИ!!!", "Ты птичек уважаешь?", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+            if (checkBoxAft.Checked == false && checkBoxNig.Checked == false)
+            {
+                MessageBox.Show("Не выбрано время(((", "尊重蜜蜂的人，不会打扰它们。", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
             }
             Form1 f1 = new Form1();
             this.Close();
@@ -87,6 +99,24 @@ namespace Flappy_Bird
             {
                 checkBoxYellow.Checked = false;
                 GameSettings.BirdColor = "Blue";
+            }
+        }
+
+        private void checkBoxAft_CheckedChanged(object sender, EventArgs e)
+        {
+            if (checkBoxAft.Checked)
+            {
+                checkBoxNig.Checked = false;
+                GameSettings.BirdColor = "Afternoon";
+            }
+        }
+
+        private void checkBoxNig_CheckedChanged(object sender, EventArgs e)
+        {
+            if (checkBoxNig.Checked)
+            {
+                checkBoxAft.Checked = false;
+                GameSettings.BirdColor = "Night";
             }
         }
     }

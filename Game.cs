@@ -30,13 +30,12 @@ namespace Flappy_Bird
         
         public Game()
         {
-            
             InitializeComponent();
             if (GameSettings.Day == "Afternoon")
             {
                 this.BackgroundImage = Properties.Resources.background_day672;
             }
-            else
+            else if (GameSettings.Day == "Night")
             {
                 this.BackgroundImage = Properties.Resources.background_night;
             }
@@ -239,9 +238,14 @@ namespace Flappy_Bird
             {
                 label3.Text = "Да ты легенда брат!";
             }
+            this.Focus();
             lblres.Left = (this.ClientSize.Width - lblres.Width) / 2;
+            lblres.BringToFront();
             label2.Left = (this.ClientSize.Width - label2.Width) / 2;
+            label2.BringToFront();
             label3.Left = (this.ClientSize.Width - label3.Width) / 2;
+            label3.BringToFront();
+            lblScore.Visible = false;
             lblres.Visible = true;
             label2.Text = score.ToString();
             label2.Visible = true;
@@ -266,6 +270,7 @@ namespace Flappy_Bird
         private void button1_Click(object sender, EventArgs e)
         {
             pictureBox_GameOver.Visible=false;
+            lblScore.Visible = true;
             button1.Enabled=false;
             button2.Enabled=false;
             button1.Visible=false;
@@ -288,6 +293,7 @@ namespace Flappy_Bird
                 this.Controls.Remove(pipe);
                 pipe.Dispose();
             }
+            this.ActiveControl = null;
             LoadBirdImages();
             topPipes.Clear();
             bottomPipes.Clear();
