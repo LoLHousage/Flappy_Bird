@@ -23,6 +23,8 @@ namespace Flappy_Bird
         Image pipeImageUp;
         Image pipeImageDown;
         int maxPipes = 3;
+        int gap = 150;
+        int currentSpeed = 5;
 
         // Списки для хранения труб
         List<PictureBox> topPipes = new List<PictureBox>();
@@ -39,6 +41,21 @@ namespace Flappy_Bird
             else if (GameSettings.Day == "Night")
             {
                 this.BackgroundImage = Properties.Resources.background_night;
+            }
+            if (GameSettings.Level == "Easy")
+            {
+                gap = 150;
+                currentSpeed = 5;
+            }
+            else if (GameSettings.Level == "Middle")
+            {
+                gap = 130;
+                currentSpeed = 6;
+            }
+            else if (GameSettings.Level == "Hard")
+            {
+                gap = 100;
+                currentSpeed = 8;
             }
             LoadBirdImages();
             this.MouseDown += new MouseEventHandler(Game_MouseDown);
@@ -120,8 +137,7 @@ namespace Flappy_Bird
         private void CreateInitialPipes()
         {
             Random rnd = new Random();
-            int spacing = 250; // Расстояние между трубами по горизонтали
-            int gap = 150;    
+            int spacing = 250; // Расстояние между трубами по горизонтали   
 
             for (int i = 0; i < maxPipes; i++)
             {
@@ -203,23 +219,21 @@ namespace Flappy_Bird
                 return;
             }
 
-            int groundSpeed = 5;
-            pictureBoxGround.Left -= groundSpeed;
+            pictureBoxGround.Left -= currentSpeed;
             if (pictureBoxGround.Right <= this.ClientSize.Width)
             {
                 pictureBoxGround.Left = -5;
             }
 
             Random rnd = new Random();
-            int gap = 150;
             int spacing = 250;
 
 
             for (int i = 0; i < topPipes.Count; i++)
             {
                 // Двигаем обе трубы
-                topPipes[i].Left -= 5;
-                bottomPipes[i].Left -= 5;
+                topPipes[i].Left -= currentSpeed;
+                bottomPipes[i].Left -= currentSpeed;
 
                 if (pictureBox_bird.Left > topPipes[i].Right && (bool)topPipes[i].Tag == false)
                 {
@@ -329,10 +343,25 @@ namespace Flappy_Bird
                 this.Controls.Remove(pipe);
                 pipe.Dispose();
             }
-            this.ActiveControl = null;
-            LoadBirdImages();
             topPipes.Clear();
             bottomPipes.Clear();
+            if (GameSettings.Level == "Easy")
+            {
+                gap = 150;
+                currentSpeed = 5;
+            }
+            else if (GameSettings.Level == "Middle")
+            {
+                gap = 130;
+                currentSpeed = 6;
+            }
+            else if (GameSettings.Level == "Hard")
+            {
+                gap = 100;
+                currentSpeed = 8;
+            }
+            this.ActiveControl = null;
+            LoadBirdImages();
             pictureBoxGround.Left = 0;
             CreateInitialPipes();
             gameTimer.Start();
