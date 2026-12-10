@@ -57,6 +57,7 @@ namespace Flappy_Bird
                 gap = 100;
                 currentSpeed = 8;
             }
+            pictureBox1.Visible = false;
             LoadBirdImages();
             this.MouseDown += new MouseEventHandler(Game_MouseDown);
             this.DoubleBuffered = true;
@@ -113,9 +114,10 @@ namespace Flappy_Bird
             }
             if (e.KeyCode == Keys.Escape)
             {
-                Form1 f1 = new Form1();
-                this.Close();
-                f1.Show();
+                Form1 menu = new Form1();
+                this.Hide();
+                menu.ShowDialog();
+
             }
         }
         private void LoadBirdImages()
@@ -162,8 +164,8 @@ namespace Flappy_Bird
 
                 this.Controls.Add(top);
                 this.Controls.Add(bottom);
-                top.BringToFront();
-                bottom.BringToFront();
+                //top.BringToFront(); //С этими параметрами столбцы не перекрываются, а как то разрезаются между текстом
+                //bottom.BringToFront();
 
                 topPipes.Add(top);
                 bottomPipes.Add(bottom);
@@ -289,6 +291,7 @@ namespace Flappy_Bird
                 label3.Text = "Да ты легенда брат!";
             }
             this.Focus();
+            pictureBox1.Visible = true;
             lblres.Left = (this.ClientSize.Width - lblres.Width) / 2;
             lblres.BringToFront();
             label2.Left = (this.ClientSize.Width - label2.Width) / 2;
@@ -321,6 +324,7 @@ namespace Flappy_Bird
         {
             pictureBox_GameOver.Visible=false;
             lblScore.Visible = true;
+            pictureBox1.Visible = false;
             button1.Enabled=false;
             button2.Enabled=false;
             button1.Visible=false;

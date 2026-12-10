@@ -40,10 +40,12 @@
             this.label2 = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
             this.pictureBoxMessage = new System.Windows.Forms.PictureBox();
+            this.pictureBox1 = new System.Windows.Forms.PictureBox();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBoxGround)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox_bird)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox_GameOver)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBoxMessage)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
             // 
             // gameTimer
@@ -74,7 +76,7 @@
             // 
             // pictureBox_GameOver
             // 
-            this.pictureBox_GameOver.BackColor = System.Drawing.Color.Transparent;
+            this.pictureBox_GameOver.BackColor = System.Drawing.Color.Gray;
             this.pictureBox_GameOver.Image = global::Flappy_Bird.Properties.Resources.gameover;
             this.pictureBox_GameOver.Location = new System.Drawing.Point(201, 36);
             this.pictureBox_GameOver.Name = "pictureBox_GameOver";
@@ -87,7 +89,7 @@
             // 
             this.button1.BackColor = System.Drawing.Color.Transparent;
             this.button1.Image = global::Flappy_Bird.Properties.Resources.New_Game_Button;
-            this.button1.Location = new System.Drawing.Point(214, 221);
+            this.button1.Location = new System.Drawing.Point(214, 237);
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(181, 80);
             this.button1.TabIndex = 3;
@@ -98,7 +100,7 @@
             // 
             this.button2.BackColor = System.Drawing.Color.Transparent;
             this.button2.Image = global::Flappy_Bird.Properties.Resources.Back_Button_0;
-            this.button2.Location = new System.Drawing.Point(214, 307);
+            this.button2.Location = new System.Drawing.Point(214, 323);
             this.button2.Name = "button2";
             this.button2.Size = new System.Drawing.Size(181, 80);
             this.button2.TabIndex = 3;
@@ -120,7 +122,7 @@
             // 
             this.lblres.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.lblres.AutoSize = true;
-            this.lblres.BackColor = System.Drawing.Color.Transparent;
+            this.lblres.BackColor = System.Drawing.Color.Gray;
             this.lblres.Font = new System.Drawing.Font("Impact", 27.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.lblres.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(0)))));
             this.lblres.Location = new System.Drawing.Point(167, 90);
@@ -134,7 +136,7 @@
             // 
             this.label2.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.label2.AutoSize = true;
-            this.label2.BackColor = System.Drawing.Color.Transparent;
+            this.label2.BackColor = System.Drawing.Color.Gray;
             this.label2.Font = new System.Drawing.Font("Impact", 24F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.label2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(0)))));
             this.label2.Location = new System.Drawing.Point(287, 129);
@@ -148,7 +150,7 @@
             // 
             this.label3.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.label3.AutoSize = true;
-            this.label3.BackColor = System.Drawing.Color.Transparent;
+            this.label3.BackColor = System.Drawing.Color.Gray;
             this.label3.Font = new System.Drawing.Font("Impact", 24F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.label3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(0)))));
             this.label3.Location = new System.Drawing.Point(304, 168);
@@ -161,14 +163,25 @@
             // 
             this.pictureBoxMessage.BackColor = System.Drawing.Color.Transparent;
             this.pictureBoxMessage.Image = global::Flappy_Bird.Properties.Resources.message;
-            this.pictureBoxMessage.Location = new System.Drawing.Point(0, 0);
+            this.pictureBoxMessage.Location = new System.Drawing.Point(-2, 0);
             this.pictureBoxMessage.Name = "pictureBoxMessage";
-            this.pictureBoxMessage.Size = new System.Drawing.Size(609, 415);
+            this.pictureBoxMessage.Size = new System.Drawing.Size(611, 415);
             this.pictureBoxMessage.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pictureBoxMessage.TabIndex = 6;
             this.pictureBoxMessage.TabStop = false;
             this.pictureBoxMessage.Visible = false;
             this.pictureBoxMessage.Click += new System.EventHandler(this.pictureBoxMessage_Click);
+            // 
+            // pictureBox1
+            // 
+            this.pictureBox1.BackColor = System.Drawing.Color.Gray;
+            this.pictureBox1.Image = global::Flappy_Bird.Properties.Resources.ramka;
+            this.pictureBox1.Location = new System.Drawing.Point(136, 12);
+            this.pictureBox1.Name = "pictureBox1";
+            this.pictureBox1.Size = new System.Drawing.Size(344, 210);
+            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.pictureBox1.TabIndex = 7;
+            this.pictureBox1.TabStop = false;
             // 
             // Game
             // 
@@ -177,6 +190,7 @@
             this.BackgroundImage = global::Flappy_Bird.Properties.Resources.background_day672;
             this.ClientSize = new System.Drawing.Size(609, 473);
             this.ControlBox = false;
+            this.Controls.Add(this.pictureBox1);
             this.Controls.Add(this.pictureBoxMessage);
             this.Controls.Add(this.label3);
             this.Controls.Add(this.label2);
@@ -192,7 +206,7 @@
             this.MinimizeBox = false;
             this.Name = "Game";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "Game";
+            this.Text = "FlappyBird";
             this.KeyDown += new System.Windows.Forms.KeyEventHandler(this.Game_KeyDown);
             this.KeyUp += new System.Windows.Forms.KeyEventHandler(this.Game_KeyUp);
             this.MouseDown += new System.Windows.Forms.MouseEventHandler(this.Game_MouseDown);
@@ -200,6 +214,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox_bird)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox_GameOver)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBoxMessage)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -218,5 +233,6 @@
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.PictureBox pictureBoxMessage;
+        private System.Windows.Forms.PictureBox pictureBox1;
     }
 }

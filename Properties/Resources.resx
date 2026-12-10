@@ -121,8 +121,11 @@
   <data name="pipe-green-down" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\pipe-green-down.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="Image_22" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\Image_23.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="Options Button_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Options Button_0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="background-day671" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\background-day67.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="background_night" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\background_night.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
@@ -136,14 +139,14 @@
   <data name="bluebird-downflap" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\bluebird-downflap.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="logooooo" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\logooooo.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="Image_3" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Image_3.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="Flappy_Bird_logo" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Flappy_Bird_logo.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="Options Button_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\Options Button_0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="logooooo" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\logooooo.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="Flappy_Bird_logo1" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Flappy_Bird_logo1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
@@ -160,8 +163,8 @@
   <data name="Exit Button_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Exit Button_0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="background-day672" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\background-day671.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="message" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\message.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="background_day67" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\background_day67.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
@@ -178,8 +181,8 @@
   <data name="basee" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\basee.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="background-day671" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\background-day67.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="background-day672" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\background-day671.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="pipe-green-up" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\pipe-green-up.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
@@ -190,10 +193,10 @@
   <data name="yellowbird-midflap" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\yellowbird-midflap.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="Image_3" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\Image_3.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="Image_22" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Image_23.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="message" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\message.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="ramka" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\ramka.jpg;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
 </root>

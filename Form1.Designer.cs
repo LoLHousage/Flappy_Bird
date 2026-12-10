@@ -29,6 +29,7 @@
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
             this.button1 = new System.Windows.Forms.Button();
             this.button2 = new System.Windows.Forms.Button();
             this.button3 = new System.Windows.Forms.Button();
@@ -40,7 +41,7 @@
             // button1
             // 
             this.button1.Image = global::Flappy_Bird.Properties.Resources.New_Game_Button;
-            this.button1.Location = new System.Drawing.Point(243, 270);
+            this.button1.Location = new System.Drawing.Point(79, 260);
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(179, 82);
             this.button1.TabIndex = 0;
@@ -50,7 +51,7 @@
             // button2
             // 
             this.button2.Image = global::Flappy_Bird.Properties.Resources.Options_Button_0;
-            this.button2.Location = new System.Drawing.Point(669, 270);
+            this.button2.Location = new System.Drawing.Point(351, 260);
             this.button2.Name = "button2";
             this.button2.Size = new System.Drawing.Size(179, 82);
             this.button2.TabIndex = 0;
@@ -60,7 +61,7 @@
             // button3
             // 
             this.button3.Image = global::Flappy_Bird.Properties.Resources.Exit_Button_0;
-            this.button3.Location = new System.Drawing.Point(456, 368);
+            this.button3.Location = new System.Drawing.Point(215, 361);
             this.button3.Name = "button3";
             this.button3.Size = new System.Drawing.Size(179, 82);
             this.button3.TabIndex = 0;
@@ -71,9 +72,9 @@
             // 
             this.pictureBox1.BackColor = System.Drawing.Color.Transparent;
             this.pictureBox1.Image = global::Flappy_Bird.Properties.Resources.Flappy_Bird_logo1;
-            this.pictureBox1.Location = new System.Drawing.Point(142, 28);
+            this.pictureBox1.Location = new System.Drawing.Point(79, 12);
             this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(798, 214);
+            this.pictureBox1.Size = new System.Drawing.Size(451, 214);
             this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pictureBox1.TabIndex = 1;
             this.pictureBox1.TabStop = false;
@@ -83,17 +84,18 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackgroundImage = global::Flappy_Bird.Properties.Resources.background_day672;
-            this.ClientSize = new System.Drawing.Size(1135, 473);
+            this.ClientSize = new System.Drawing.Size(609, 473);
             this.Controls.Add(this.pictureBox1);
             this.Controls.Add(this.button3);
             this.Controls.Add(this.button2);
             this.Controls.Add(this.button1);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
+            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.Name = "Form1";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "Form1";
+            this.Text = "Меню";
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.ResumeLayout(false);
 
