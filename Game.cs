@@ -365,6 +365,7 @@ namespace Flappy_Bird
                 currentSpeed = 8;
             }
             this.ActiveControl = null;
+            this.Focus();
             LoadBirdImages();
             pictureBoxGround.Left = 0;
             CreateInitialPipes();
