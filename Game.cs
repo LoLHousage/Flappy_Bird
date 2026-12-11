@@ -52,16 +52,19 @@ namespace Flappy_Bird
             {
                 gap = 150;
                 currentSpeed = 5;
+                bonusTimer = 900;
             }
             else if (GameSettings.Level == "Middle")
             {
                 gap = 130;
                 currentSpeed = 6;
+                bonusTimer = 700;
             }
             else if (GameSettings.Level == "Hard")
             {
                 gap = 100;
                 currentSpeed = 8;
+                bonusTimer = 500;
             }
             pictureBox1.Visible = false;
             LoadBirdImages();
@@ -218,8 +221,6 @@ namespace Flappy_Bird
         {
             Random rnd = new Random();
             int bonusType = rnd.Next(1, 4); // 1, 2, 3
-
-            bonusTimer = 500;
 
             if (bonusType == 1)
             {
