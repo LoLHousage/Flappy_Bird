@@ -25,6 +25,12 @@ namespace Flappy_Bird
         int maxPipes = 3;
         int gap = 150;
         int currentSpeed = 5;
+        PictureBox currentCoin = null; // Сама монетка 
+        bool spawnCoinOnNextPipe = false; // Флаг: создать ли монетку на следующей трубе
+        string activeBonus = ""; // Текущий бонус ("Shield", "x2", "Mini")
+        int bonusTimer = 0; // Таймер действия бонуса
+        int originalBirdWidth; // Для возврата размера
+        int originalBirdHeight;
 
         // Списки для хранения труб
         List<PictureBox> topPipes = new List<PictureBox>();
@@ -59,6 +65,8 @@ namespace Flappy_Bird
             }
             pictureBox1.Visible = false;
             LoadBirdImages();
+            originalBirdWidth = pictureBox_bird.Width;
+            originalBirdHeight = pictureBox_bird.Height;
             this.MouseDown += new MouseEventHandler(Game_MouseDown);
             this.DoubleBuffered = true;
             pictureBox_GameOver.Visible = false;
@@ -186,6 +194,50 @@ namespace Flappy_Bird
             bottom.Top = topHeight + gap;
             bottom.Height = this.ClientSize.Height - bottom.Top - 50;
         }
+        private void SpawnCoin(int pipeIndex, int pipeLeft, int bottomPipeTop, int gapHeight)
+        {
+            if (currentCoin != null) return;
+
+            currentCoin = new PictureBox();
+            currentCoin.Image = Properties.Resources.coin; 
+            currentCoin.SizeMode = PictureBoxSizeMode.StretchImage;
+            currentCoin.Width = 40;
+            currentCoin.Height = 40;
+            currentCoin.BackColor = Color.Transparent;
+
+            currentCoin.Left = pipeLeft + (60 / 2) - (currentCoin.Width / 2);
+
+            currentCoin.Top = bottomPipeTop - (gapHeight / 2) - (currentCoin.Height / 2);
+
+            currentCoin.Tag = pipeIndex;
+
+            this.Controls.Add(currentCoin);
+            currentCoin.BringToFront();
+        }
+        private void ActivateRandomBonus()
+        {
+            Random rnd = new Random();
+            int bonusType = rnd.Next(1, 4); // 1, 2, 3
+
+            bonusTimer = 500;
+
+            if (bonusType == 1)
+            {
+                activeBonus = "Shield"; // Щит
+                pictureBox_bird.BackColor = Color.LightBlue; // Визуальный эффект
+            }
+            else if (bonusType == 2)
+            {
+                activeBonus = "x2"; // Двойные очки
+                pictureBox_bird.BackColor = Color.Gold;
+            }
+            else if (bonusType == 3)
+            {
+                activeBonus = "Mini"; // Уменьшение
+                pictureBox_bird.Width = originalBirdWidth / 2;
+                pictureBox_bird.Height = originalBirdHeight / 2;
+            }
+        }
 
 
         private void timer1_Tick(object sender, EventArgs e)
@@ -239,17 +291,32 @@ namespace Flappy_Bird
 
                 if (pictureBox_bird.Left > topPipes[i].Right && (bool)topPipes[i].Tag == false)
                 {
-                    score++;
+                    if (activeBonus == "x2")
+                    {
+                        score += 2;
+                    }
+                    else
+                    {
+                        score += 1;
+                    }
                     lblScore.Text = score.ToString();
                     topPipes[i].Tag = true;
                     bottomPipes[i].Tag = true;
+
+                    if (score % 10 == 7)
+                    {
+                        spawnCoinOnNextPipe = true;
+                    }
                 }
 
                 // Проверка на столкновение
                 if (pictureBox_bird.Bounds.IntersectsWith(topPipes[i].Bounds) || pictureBox_bird.Bounds.IntersectsWith(bottomPipes[i].Bounds))
                 {
-                    GameOver();
-                    return; // Выходим из метода, чтобы не продолжать цикл
+                    if (activeBonus != "Shield") // Если щита нет, умираем
+                    {
+                        GameOver();
+                        return;
+                    }
                 }
 
                 if (topPipes[i].Left < -topPipes[i].Width)
@@ -270,6 +337,46 @@ namespace Flappy_Bird
 
                     // Меняем высоту
                     SetPipeHeight(topPipes[i], bottomPipes[i], rnd, gap);
+
+                    if (spawnCoinOnNextPipe)
+                    {
+                        SpawnCoin(i, topPipes[i].Left, bottomPipes[i].Top, gap);
+                        spawnCoinOnNextPipe = false; // Сбрасываем флаг
+                    }
+                }
+                if (currentCoin != null && (int)currentCoin.Tag == i)
+                {
+                    currentCoin.Left -= currentSpeed;
+
+                    // Если подобрали
+                    if (pictureBox_bird.Bounds.IntersectsWith(currentCoin.Bounds))
+                    {
+                        ActivateRandomBonus();
+                        this.Controls.Remove(currentCoin);
+                        currentCoin.Dispose();
+                        currentCoin = null;
+                    }
+                    // Если ушла за экран
+                    else if (currentCoin.Right < 0)
+                    {
+                        this.Controls.Remove(currentCoin);
+                        currentCoin.Dispose();
+                        currentCoin = null;
+                    }
+                }
+                if (bonusTimer > 0)
+                {
+                    bonusTimer--;
+                    if (bonusTimer == 0)
+                    {
+                        if (activeBonus == "Mini")
+                        {
+                            pictureBox_bird.Width = originalBirdWidth;
+                            pictureBox_bird.Height = originalBirdHeight;
+                        }
+                        pictureBox_bird.BackColor = Color.Transparent;
+                        activeBonus = "";
+                    }
                 }
             }
 
@@ -278,17 +385,38 @@ namespace Flappy_Bird
         {
             gameTimer.Stop();
             pictureBox_GameOver.Left = (this.ClientSize.Width - pictureBox_GameOver.Width) / 2;
-            if (score < 5)
+            if (GameSettings.Language == "English")
             {
-                label3.Text = "Очень плохо брат!";
+                lblres.Text = "Your score:";
+                if (score < 5)
+                {
+                    label3.Text = "Very bad, bro...";
+                }
+                else if (score < 10)
+                {
+                    label3.Text = "Nice result bro";
+                }
+                else 
+                {
+                    label3.Text = "You very cool brooo";
+                }
+                
             }
-            else if (score < 10)
+            else
             {
-                label3.Text = "Неплохо брат!";
-            }
-            else 
-            {
-                label3.Text = "Да ты легенда брат!";
+                lblres.Text = "Твой результат:";
+                if (score < 5)
+                {
+                    label3.Text = "Очень плохо брат!";
+                }
+                else if (score < 10)
+                {
+                    label3.Text = "Неплохо брат!";
+                }
+                else
+                {
+                    label3.Text = "Да ты легенда брат!";
+                }
             }
             this.Focus();
             pictureBox1.Visible = true;
@@ -349,6 +477,13 @@ namespace Flappy_Bird
             }
             topPipes.Clear();
             bottomPipes.Clear();
+            if (currentCoin != null) { this.Controls.Remove(currentCoin); currentCoin.Dispose(); currentCoin = null; }
+            spawnCoinOnNextPipe = false;
+            activeBonus = "";
+            bonusTimer = 0;
+            pictureBox_bird.Width = originalBirdWidth;
+            pictureBox_bird.Height = originalBirdHeight;
+            pictureBox_bird.BackColor = Color.Transparent;
             if (GameSettings.Level == "Easy")
             {
                 gap = 150;
