@@ -25,78 +25,110 @@ namespace Flappy_Bird
         }
         private void Options_Load(object sender, EventArgs e)
         {
-            if (GameSettings.BirdColor == "Yellow")
-            {
-                checkBoxYellow.Checked=true;
-            }
-            else
-            {
-                checkBoxBlue.Checked=true;
-            }
+            CheckBox clicked = sender as CheckBox;
+            if (clicked == null) return;
 
-            if (GameSettings.Day == "Afternoon")
+            if (clicked.Checked)
             {
-                checkBoxAft.Checked = true;
-                this.BackgroundImage = Properties.Resources.background_day672;
-            }
-            else
-            {
-                checkBoxNig.Checked = true;
-                this.BackgroundImage = Properties.Resources.background_night;
-            }
+                if (GameSettings.BirdColor == "Yellow")
+                {
+                    checkBoxYellow.Checked=true;
+                }
+                else
+                {
+                    checkBoxBlue.Checked=true;
+                }
 
-            if (GameSettings.Language == "English")
-            {
-                checkBoxEng.Checked = true;
-                label1.Text = "Music settings";
-                label2.Text = "Bird";
-                label3.Text = "Time";
-                label4.Text = "Language";
-                label5.Text = "(Only in options)";
-                label6.Text = "Level";
-                checkBoxYellow.Text = "Yellow";
-                checkBoxBlue.Text = "Blue";
-                checkBoxAft.Text = "Afternoon";
-                checkBoxNig.Text = "Night";
-                checkBoxEng.Text = "English";
-                checkBoxRus.Text = "Russian";
-                checkBoxEasy.Text = "Easy";
-                checkBoxMid.Text = "Middle";
-                checkBoxHard.Text = "Hard";
+
             }
-            else
+            else if (!checkBoxYellow.Checked && !checkBoxBlue.Checked)
             {
-                checkBoxRus.Checked = true;
-                label1.Text = "Настройка музыки";
-                label1.Left = 435;
-                label2.Text = "Птички";
-                label3.Text = "Время";
-                label4.Text = "Язык";
-                label4.Left = 650;
-                label5.Text = "(Только в параметрах)";
-                label5.Left = 530;
-                label6.Text = "Уровень";
-                checkBoxYellow.Text = "Желтый";
-                checkBoxBlue.Text = "Синий";
-                checkBoxAft.Text = "День";
-                checkBoxNig.Text = "Ночь";
-                checkBoxEng.Text = "Английский";
-                checkBoxRus.Text = "Россия";
-                checkBoxEasy.Text = "Легкий";
-                checkBoxMid.Text = "Средний";
-                checkBoxHard.Text = "Сложный";
+                clicked.Checked = true;
             }
-            if (GameSettings.Level == "Easy")
+            if (clicked.Checked)
             {
-                checkBoxEasy.Checked = true;
+                if (GameSettings.Day == "Afternoon")
+                {
+                    checkBoxAft.Checked = true;
+                    this.BackgroundImage = Properties.Resources.background_day672;
+                }
+                else
+                {
+                    checkBoxNig.Checked = true;
+                    this.BackgroundImage = Properties.Resources.background_night;
+                }
             }
-            else if (GameSettings.Level == "Middle")
+            else if (!checkBoxAft.Checked && !checkBoxNig.Checked)
             {
-                checkBoxMid.Checked = true;
+                clicked.Checked = true;
             }
-            else if (GameSettings.Level == "Hard")
+            if (clicked.Checked)
             {
-                checkBoxHard.Checked = true;
+                if (GameSettings.Language == "English")
+                {
+                    checkBoxEng.Checked = true;
+                    label1.Text = "Music settings";
+                    label2.Text = "Bird";
+                    label3.Text = "Time";
+                    label4.Text = "Language";
+                    label5.Text = "(Only in options)";
+                    label6.Text = "Level";
+                    checkBoxYellow.Text = "Yellow";
+                    checkBoxBlue.Text = "Blue";
+                    checkBoxAft.Text = "Afternoon";
+                    checkBoxNig.Text = "Night";
+                    checkBoxEng.Text = "English";
+                    checkBoxRus.Text = "Russian";
+                    checkBoxEasy.Text = "Easy";
+                    checkBoxMid.Text = "Middle";
+                    checkBoxHard.Text = "Hard";
+                }
+                else
+                {
+                    checkBoxRus.Checked = true;
+                    label1.Text = "Настройка музыки";
+                    label1.Left = 435;
+                    label2.Text = "Птички";
+                    label3.Text = "Время";
+                    label4.Text = "Язык";
+                    label4.Left = 650;
+                    label5.Text = "(Только в параметрах)";
+                    label5.Left = 530;
+                    label6.Text = "Уровень";
+                    checkBoxYellow.Text = "Желтый";
+                    checkBoxBlue.Text = "Синий";
+                    checkBoxAft.Text = "День";
+                    checkBoxNig.Text = "Ночь";
+                    checkBoxEng.Text = "Английский";
+                    checkBoxRus.Text = "Россия";
+                    checkBoxEasy.Text = "Легкий";
+                    checkBoxMid.Text = "Средний";
+                    checkBoxHard.Text = "Сложный";
+                }
+            }
+            else if (!checkBoxEng.Checked && !checkBoxRus.Checked)
+            {
+                clicked.Checked = true;
+            }
+            if (clicked.Checked)
+            {
+                
+                if (GameSettings.Level == "Easy")
+                {
+                    checkBoxEasy.Checked = true;
+                }
+                else if (GameSettings.Level == "Middle")
+                {
+                    checkBoxMid.Checked = true;
+                }
+                else if (GameSettings.Level == "Hard")
+                {
+                    checkBoxHard.Checked = true;
+                }
+            }
+            else if (!checkBoxEasy.Checked && !checkBoxMid.Checked && !checkBoxHard.Checked)
+            {
+                clicked.Checked = true;
             }
         }
 
@@ -127,6 +159,7 @@ namespace Flappy_Bird
             {
                 GameSettings.Language = "Russian";
             }
+            
             if (checkBoxYellow.Checked == false && checkBoxBlue.Checked == false)
             {
                 MessageBox.Show("НЕ ВЫБРАН ЦВЕТ ПТИЧКИ!!!", "Ты птичек уважаешь?", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -165,6 +198,13 @@ namespace Flappy_Bird
                 checkBoxBlue.Checked = false;
                 GameSettings.BirdColor = "Yellow";
             }
+            else 
+            {
+                if (!checkBoxBlue.Checked)
+                {
+                    checkBoxYellow.Checked = true; 
+                }
+            }
         }
 
         private void checkBoxBlue_CheckedChanged(object sender, EventArgs e)
@@ -174,6 +214,13 @@ namespace Flappy_Bird
                 checkBoxYellow.Checked = false;
                 GameSettings.BirdColor = "Blue";
             }
+            else
+            {
+                if (!checkBoxYellow.Checked)
+                {
+                    checkBoxBlue.Checked = true;
+                }
+            }
         }
 
         private void checkBoxAft_CheckedChanged(object sender, EventArgs e)
@@ -181,7 +228,11 @@ namespace Flappy_Bird
             if (checkBoxAft.Checked)
             {
                 checkBoxNig.Checked = false;
-                GameSettings.BirdColor = "Afternoon";
+                GameSettings.Day = "Afternoon";
+            }
+            else
+            {
+                if (!checkBoxNig.Checked) checkBoxAft.Checked = true;
             }
         }
 
@@ -190,7 +241,11 @@ namespace Flappy_Bird
             if (checkBoxNig.Checked)
             {
                 checkBoxAft.Checked = false;
-                GameSettings.BirdColor = "Night";
+                GameSettings.Day = "Night";
+            }
+            else
+            {
+                if (!checkBoxAft.Checked) checkBoxNig.Checked = true;
             }
         }
         private void checkBoxEng_CheckedChanged(object sender, EventArgs e)
@@ -200,6 +255,10 @@ namespace Flappy_Bird
                 checkBoxRus.Checked = false;
                 GameSettings.Language = "English";
             }
+            else
+            {
+                if (!checkBoxRus.Checked) checkBoxEng.Checked = true;
+            }
         }
         private void checkBoxRus_CheckedChanged(object sender, EventArgs e)
         {
@@ -207,6 +266,10 @@ namespace Flappy_Bird
             {
                 checkBoxEng.Checked = false;
                 GameSettings.Language = "Russian";
+            }
+            else
+            {
+                if (!checkBoxEng.Checked) checkBoxRus.Checked = true;
             }
         }
         private void checkBoxEasy_CheckedChanged(object sender, EventArgs e)
@@ -217,6 +280,10 @@ namespace Flappy_Bird
                 checkBoxHard.Checked = false;
                 GameSettings.Level = "Easy";
             }
+            else
+            {
+                if (!checkBoxMid.Checked && !checkBoxHard.Checked) checkBoxEasy.Checked = true;
+            }
         }
         private void checkBoxMid_CheckedChanged(object sender, EventArgs e)
         {
@@ -226,6 +293,10 @@ namespace Flappy_Bird
                 checkBoxHard.Checked = false;
                 GameSettings.Level = "Middle";
             }
+            else
+            {
+                if (!checkBoxEasy.Checked && !checkBoxHard.Checked) checkBoxMid.Checked = true;
+            }
         }
         private void checkBoxHard_CheckedChanged(object sender, EventArgs e)
         {
@@ -234,6 +305,10 @@ namespace Flappy_Bird
                 checkBoxMid.Checked = false;
                 checkBoxEasy.Checked = false;
                 GameSettings.Level = "Hard";
+            }
+            else
+            {
+                if (!checkBoxMid.Checked && !checkBoxEasy.Checked) checkBoxHard.Checked = true;
             }
         }
     }
