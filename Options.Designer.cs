@@ -58,6 +58,7 @@
             this.trackBar1.BackColor = System.Drawing.Color.Gray;
             this.trackBar1.LargeChange = 2;
             this.trackBar1.Location = new System.Drawing.Point(104, 275);
+            this.trackBar1.Maximum = 100;
             this.trackBar1.Name = "trackBar1";
             this.trackBar1.Size = new System.Drawing.Size(927, 45);
             this.trackBar1.TabIndex = 0;

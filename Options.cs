@@ -18,6 +18,7 @@ namespace Flappy_Bird
             public static string Day = "Afternoon";
             public static string Language = "English";
             public static string Level = "Easy";
+            public static int Volume = 50;
         }
         public Options()
         {
@@ -25,6 +26,7 @@ namespace Flappy_Bird
         }
         private void Options_Load(object sender, EventArgs e)
         {
+            trackBar1.Value = GameSettings.Volume;
             CheckBox clicked = sender as CheckBox;
             if (clicked == null) return;
 
@@ -187,8 +189,8 @@ namespace Flappy_Bird
 
         private void trackBar1_Scroll(object sender, EventArgs e)
         {
-            int volumeValue = trackBar1.Value;
-            float normalizedVolume = volumeValue / 10.0f;
+            GameSettings.Volume = trackBar1.Value;
+            GlobalSound.Manager.UpdateVolume();
         }
 
         private void checkBoxYellow_CheckedChanged(object sender, EventArgs e)

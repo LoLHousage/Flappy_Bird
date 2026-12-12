@@ -84,6 +84,7 @@ namespace Flappy_Bird
             pictureBoxMessage.BringToFront();
             IsGameStarted = false;
             gameTimer.Stop();
+            GlobalSound.Manager.StartMusic();
         }
         private void Game_MouseDown(object sender, MouseEventArgs e)
         {
@@ -96,11 +97,13 @@ namespace Flappy_Bird
                     this.ActiveControl = null;
                     gameTimer.Start();
                     birdVelocity = -8;
+                    GlobalSound.Manager.Play("fly");
                 }
                 else
                 {
 
                     birdVelocity = -8;
+                    GlobalSound.Manager.Play("fly");
                 }
             }
         }
@@ -117,10 +120,12 @@ namespace Flappy_Bird
                     this.ActiveControl = null;
                     gameTimer.Start();
                     birdVelocity = -8;
+                    GlobalSound.Manager.Play("fly");
                 }
                 else 
                 { 
                     birdVelocity = -8;
+                    GlobalSound.Manager.Play("fly");
                 }
             }
             if (e.KeyCode == Keys.Escape)
@@ -221,6 +226,19 @@ namespace Flappy_Bird
         {
             Random rnd = new Random();
             int bonusType = rnd.Next(1, 4); // 1, 2, 3
+
+            if (GameSettings.Level == "Easy") 
+            {
+                bonusTimer = 900;
+            }
+            else if (GameSettings.Level == "Middle") 
+            { 
+                bonusTimer = 700; 
+            }
+            else if (GameSettings.Level == "Hard") 
+            { 
+                bonusTimer = 500;
+            }
 
             if (bonusType == 1)
             {
@@ -353,6 +371,7 @@ namespace Flappy_Bird
                     if (pictureBox_bird.Bounds.IntersectsWith(currentCoin.Bounds))
                     {
                         ActivateRandomBonus();
+                        GlobalSound.Manager.Play("coin");
                         this.Controls.Remove(currentCoin);
                         currentCoin.Dispose();
                         currentCoin = null;
@@ -365,19 +384,19 @@ namespace Flappy_Bird
                         currentCoin = null;
                     }
                 }
-                if (bonusTimer > 0)
+            }
+            if (bonusTimer > 0)
+            {
+                bonusTimer--;
+                if (bonusTimer == 0)
                 {
-                    bonusTimer--;
-                    if (bonusTimer == 0)
+                    if (activeBonus == "Mini")
                     {
-                        if (activeBonus == "Mini")
-                        {
-                            pictureBox_bird.Width = originalBirdWidth;
-                            pictureBox_bird.Height = originalBirdHeight;
-                        }
-                        pictureBox_bird.BackColor = Color.Transparent;
-                        activeBonus = "";
+                        pictureBox_bird.Width = originalBirdWidth;
+                        pictureBox_bird.Height = originalBirdHeight;
                     }
+                    pictureBox_bird.BackColor = Color.Transparent;
+                    activeBonus = "";
                 }
             }
 
@@ -385,6 +404,8 @@ namespace Flappy_Bird
         private void GameOver()
         {
             gameTimer.Stop();
+            GlobalSound.Manager.StopMusic();
+            GlobalSound.Manager.Play("die");
             pictureBox_GameOver.Left = (this.ClientSize.Width - pictureBox_GameOver.Width) / 2;
             if (GameSettings.Language == "English")
             {
@@ -505,6 +526,7 @@ namespace Flappy_Bird
             LoadBirdImages();
             pictureBoxGround.Left = 0;
             CreateInitialPipes();
+            GlobalSound.Manager.StartMusic();
             gameTimer.Start();
         }
 
@@ -522,6 +544,11 @@ namespace Flappy_Bird
             this.ActiveControl = null;
             gameTimer.Start();
             birdVelocity = -8;
+            GlobalSound.Manager.Play("fly");
         }
+    }
+    public static class GlobalSound
+    {
+        public static SoundManager Manager = new SoundManager();
     }
 }
