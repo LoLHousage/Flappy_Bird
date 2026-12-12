@@ -10,6 +10,9 @@ using static Flappy_Bird.Options;
 
 namespace Flappy_Bird
 {
+    /// <summary>
+    /// Управляет фоновой музыкой и звуковыми эффектами игры.
+    /// </summary>
     public class SoundManager
     {
         private SoundPlayer musicPlayer;
@@ -20,12 +23,17 @@ namespace Flappy_Bird
         private string folderPath;
         private bool isMusicPlaying = false;
 
+        /// <summary>
+        /// Конструктор менеджера звука. Задает путь к папке с музыкой и загружает звуки.
+        /// </summary>
         public SoundManager()
         {
             folderPath = Path.Combine(Application.StartupPath, "Music");
-            ReloadSounds(); // Первичная загрузка
+            ReloadSounds();
         }
-
+        /// <summary>
+        /// Обновляет громкость звуков. Перезагружает все аудиофайлы с новой громкостью и возобновляет музыку, если она играла.
+        /// </summary>
         public void UpdateVolume()
         {
             bool wasPlaying = isMusicPlaying;
@@ -35,7 +43,9 @@ namespace Flappy_Bird
                 StartMusic(); // Если музыка играла, запускаем её снова
             }
         }
-
+        /// <summary>
+        /// Загружает музыку и звуковые эффекты из папки Music, применяя к ним громкость.
+        /// </summary>
         private void ReloadSounds()
         {
             StopMusic();
@@ -46,7 +56,7 @@ namespace Flappy_Bird
 
             int volume = GlobalSettings.Current.Volume;
 
-            // 1. ЗАГРУЗКА МУЗЫКИ
+            // 1. Загрузка музыки
             string musicPath = Path.Combine(folderPath, "Fon_Music.wav");
             if (File.Exists(musicPath))
             {
@@ -61,7 +71,7 @@ namespace Flappy_Bird
                 MessageBox.Show("Файл музыки НЕ НАЙДЕН по пути: " + musicPath);
             }
 
-            // 2. ЗАГРУЗКА ЗВУКОВ
+            // 2. Загрузка звуков
             string flyPath = Path.Combine(folderPath, "Bird_fly.wav");
             if (File.Exists(flyPath))
             {
@@ -118,17 +128,20 @@ namespace Flappy_Bird
             catch { }
         }
 
+        /// <summary>
+        /// Изменяет громкость WAV-файла путем математической корректировки байтов.
+        /// </summary>
+        /// <returns>Массив байтов с измененной громкостью.</returns>
         private byte[] ApplyVolume(byte[] data, int volume)
         {
             byte[] result = (byte[])data.Clone();
             int offset = 44; // По умолчанию 44
 
-            // Ищем маркер "data" в заголовке WAV файла (он обозначает начало звука)
             for (int i = 12; i < result.Length - 4; i++)
             {
                 if (result[i] == 'd' && result[i + 1] == 'a' && result[i + 2] == 't' && result[i + 3] == 'a')
                 {
-                    offset = i + 8; // Нашли начало звуковых данных
+                    offset = i + 8;
                     break;
                 }
             }
@@ -153,7 +166,9 @@ namespace Flappy_Bird
             }
             return result;
         }
-
+        /// <summary>
+        /// Запускает фоновую музыку в режиме бесконечного повторения.
+        /// </summary>
         public void StartMusic()
         {
             if (musicPlayer != null && GlobalSettings.Current.Volume > 0)
@@ -162,7 +177,9 @@ namespace Flappy_Bird
                 isMusicPlaying = true;
             }
         }
-
+        /// <summary>
+        /// Останавливает фоновую музыку.
+        /// </summary>
         public void StopMusic()
         {
             if (musicPlayer != null)
@@ -171,7 +188,9 @@ namespace Flappy_Bird
                 isMusicPlaying = false;
             }
         }
-
+        /// <summary>
+        /// Воспроизводит звуковой эффект по его имени (например, "fly", "coin", "die").
+        /// </summary>
         public void Play(string eventName)
         {
             if (GlobalSettings.Current.Volume <= 0) return;
@@ -180,7 +199,9 @@ namespace Flappy_Bird
                 player.Play();
             }
         }
-
+        /// <summary>
+        /// Останавливает все звуки и освобождает выделенные ресурсы (потоки).
+        /// </summary>
         public void Dispose()
         {
             StopMusic();

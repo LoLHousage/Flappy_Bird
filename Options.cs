@@ -14,18 +14,40 @@ namespace Flappy_Bird
 {
     public partial class Options : Form
     {
+        /// <summary>
+        /// Класс, хранящий пользовательские настройки игры.
+        /// </summary>
         public class GameSettings
         {
+            /// <summary>
+            /// Цвет птицы (Yellow или Blue).
+            /// </summary>
             public string BirdColor { get; set; } = "Yellow";
+            /// <summary>
+            /// Время суток (Afternoon или Night).
+            /// </summary>
             public string Day { get; set; } = "Afternoon";
+            /// <summary>
+            /// Язык интерфейса (English или Russian).
+            /// </summary>
             public string Language { get; set; } = "English";
+            /// <summary>
+            /// Уровень сложности (Easy, Middle, Hard).
+            /// </summary>
             public string Level { get; set; } = "Easy";
+            /// <summary>
+            /// Громкость звука от 0 до 100.
+            /// </summary>
             public int Volume { get; set; } = 50;
 
-            // Скрытый путь к файлу настроек в папке с игрой
+            /// <summary>
+            /// Путь к файлу настроек в папке с игрой
+            /// </summary>
             private static readonly string filePath = Path.Combine(Application.StartupPath, "settings.xml");
 
-            // МЕТОД СОХРАНЕНИЯ
+            /// <summary>
+            /// Сохраняет текущие настройки в XML-файл.
+            /// </summary>
             public void Save()
             {
                 try
@@ -42,7 +64,10 @@ namespace Flappy_Bird
                 }
             }
 
-            // ЗАГРУЗКА ИЗ XML
+            /// <summary>
+            /// Загружает настройки из XML-файла. Если файл отсутствует или поврежден, возвращает настройки по умолчанию.
+            /// </summary>
+            /// <returns>Объект с загруженными настройками.</returns>
             public static GameSettings Load()
             {
                 if (File.Exists(filePath))
@@ -57,17 +82,23 @@ namespace Flappy_Bird
                     }
                     catch
                     {
-                        return new GameSettings(); // Если файл битый — возвращаем настройки по умолчанию
+                        return new GameSettings(); // Если файл битый - настройки по умолчанию
                     }
                 }
                 return new GameSettings();
             }
         }
+        /// <summary>
+        /// Конструктор формы настроек. Запускает фоновую музыку.
+        /// </summary>
         public Options()
         {
             InitializeComponent();
             GlobalSound.Manager.StartMusic();
         }
+        /// <summary>
+        /// Обработчик загрузки формы. Устанавливает галочки и ползунки на основе сохраненных настроек.
+        /// </summary>
         private void Options_Load(object sender, EventArgs e)
         {
             // 1. Загружаем громкость
@@ -104,7 +135,7 @@ namespace Flappy_Bird
                 this.BackgroundImage = Properties.Resources.background_day672;
             else
                 this.BackgroundImage = Properties.Resources.background_night;
-
+            
             if (GlobalSettings.Current.Language == "Russian")
             {
                 label1.Text = "Настройка музыки";
@@ -129,7 +160,7 @@ namespace Flappy_Bird
             else
             {
                 label1.Text = "Music settings";
-                label1.Left = 435; // Верни исходное значение, если нужно
+                label1.Left = 435;
                 label2.Text = "Bird";
                 label3.Text = "Time";
                 label4.Text = "Language";
@@ -149,6 +180,9 @@ namespace Flappy_Bird
             }
         }
 
+        /// <summary>
+        /// Обработчик кнопки сохранения. Проверяет корректность выбора и сохраняет настройки в файл.
+        /// </summary>
         private void button4_Click(object sender, EventArgs e)
         {
             if (checkBoxYellow.Checked)
@@ -177,6 +211,7 @@ namespace Flappy_Bird
                 GlobalSettings.Current.Language = "Russian";
             }
             
+            // Это не обязательно, но на всякий случай, если будут какие либо технические шоколадки.
             if (checkBoxYellow.Checked == false && checkBoxBlue.Checked == false)
             {
                 MessageBox.Show("НЕ ВЫБРАН ЦВЕТ ПТИЧКИ!!!", "Ты птичек уважаешь?", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -203,6 +238,9 @@ namespace Flappy_Bird
             f1.Show();
         }
 
+        /// <summary>
+        /// Обработчик изменения громкости. Обновляет настройки, звук и сохраняет их в файл.
+        /// </summary>
         private void trackBar1_Scroll(object sender, EventArgs e)
         {
             GlobalSettings.Current.Volume = trackBar1.Value;
@@ -210,6 +248,9 @@ namespace Flappy_Bird
             GlobalSettings.Current.Save();
         }
 
+        /// <summary>
+        /// Обработчик выбора желтой птицы. Снимает галочку с синей.
+        /// </summary>
         private void checkBoxYellow_CheckedChanged(object sender, EventArgs e)
         {
             if (checkBoxYellow.Checked)
@@ -226,6 +267,9 @@ namespace Flappy_Bird
             }
         }
 
+        /// <summary>
+        /// Обработчик выбора синей птицы. Снимает галочку с желтой.
+        /// </summary>
         private void checkBoxBlue_CheckedChanged(object sender, EventArgs e)
         {
             if (checkBoxBlue.Checked)
@@ -242,6 +286,9 @@ namespace Flappy_Bird
             }
         }
 
+        /// <summary>
+        /// Обработчик выбора дня. Снимает галочку с ночи.
+        /// </summary>
         private void checkBoxAft_CheckedChanged(object sender, EventArgs e)
         {
             if (checkBoxAft.Checked)
@@ -255,6 +302,9 @@ namespace Flappy_Bird
             }
         }
 
+        /// <summary>
+        /// Обработчик выбора ночи. Снимает галочку с дня.
+        /// </summary>
         private void checkBoxNig_CheckedChanged(object sender, EventArgs e)
         {
             if (checkBoxNig.Checked)
@@ -267,6 +317,10 @@ namespace Flappy_Bird
                 if (!checkBoxAft.Checked) checkBoxNig.Checked = true;
             }
         }
+
+        /// <summary>
+        /// Обработчик выбора английского языка. Снимает галочку с русского.
+        /// </summary>
         private void checkBoxEng_CheckedChanged(object sender, EventArgs e)
         {
             if (checkBoxEng.Checked)
@@ -279,6 +333,10 @@ namespace Flappy_Bird
                 if (!checkBoxRus.Checked) checkBoxEng.Checked = true;
             }
         }
+
+        /// <summary>
+        /// Обработчик выбора русского языка. Снимает галочку с английского.
+        /// </summary>
         private void checkBoxRus_CheckedChanged(object sender, EventArgs e)
         {
             if (checkBoxRus.Checked)
@@ -291,6 +349,9 @@ namespace Flappy_Bird
                 if (!checkBoxEng.Checked) checkBoxRus.Checked = true;
             }
         }
+        /// <summary>
+        /// Обработчик выбора легкого уровня. Снимает галочку с остальных.
+        /// </summary>
         private void checkBoxEasy_CheckedChanged(object sender, EventArgs e)
         {
             if (checkBoxEasy.Checked)
@@ -304,6 +365,10 @@ namespace Flappy_Bird
                 if (!checkBoxMid.Checked && !checkBoxHard.Checked) checkBoxEasy.Checked = true;
             }
         }
+
+        /// <summary>
+        /// Обработчик выбора среднего уровня. Снимает галочку с остальных.
+        /// </summary>
         private void checkBoxMid_CheckedChanged(object sender, EventArgs e)
         {
             if (checkBoxMid.Checked)
@@ -317,6 +382,10 @@ namespace Flappy_Bird
                 if (!checkBoxEasy.Checked && !checkBoxHard.Checked) checkBoxMid.Checked = true;
             }
         }
+
+        /// <summary>
+        /// Обработчик выбора сложного уровня. Снимает галочку с остальных.
+        /// </summary>
         private void checkBoxHard_CheckedChanged(object sender, EventArgs e)
         {
             if (checkBoxHard.Checked)

@@ -13,6 +13,7 @@ namespace Flappy_Bird
 {
     public partial class Game : Form
     {
+        // Переменные
         Image birdUp;
         Image birdMid;
         Image birdDown;
@@ -36,7 +37,9 @@ namespace Flappy_Bird
         List<PictureBox> topPipes = new List<PictureBox>();
         List<PictureBox> bottomPipes = new List<PictureBox>();
 
-        
+        /// <summary>
+        /// Конструктор игровой формы. Настраивает фон, сложность и запускает музыку.
+        /// </summary>
         public Game()
         {
             InitializeComponent();
@@ -86,6 +89,10 @@ namespace Flappy_Bird
             gameTimer.Stop();
             GlobalSound.Manager.StartMusic();
         }
+
+        /// <summary>
+        /// Обработчик клика мыши. Птица прыгает. Если игра не начата, запускает таймер.
+        /// </summary>
         private void Game_MouseDown(object sender, MouseEventArgs e)
         {
             if (e.Button == MouseButtons.Left)
@@ -108,6 +115,9 @@ namespace Flappy_Bird
             }
         }
 
+        /// <summary>
+        /// Обработчик нажатия клавиш. Пробел заставляет птицу прыгнуть, Esc выходит в меню.
+        /// </summary>
         private void Game_KeyDown(object sender, KeyEventArgs e)
         {
         
@@ -136,6 +146,10 @@ namespace Flappy_Bird
 
             }
         }
+
+        /// <summary>
+        /// Загружает картинки птицы в зависимости от выбранного цвета.
+        /// </summary>
         private void LoadBirdImages()
         {
             if (GlobalSettings.Current.BirdColor == "Yellow")
@@ -152,6 +166,9 @@ namespace Flappy_Bird
             }
         }
 
+        /// <summary>
+        /// Создает начальный набор труб на экране.
+        /// </summary>
         private void CreateInitialPipes()
         {
             Random rnd = new Random();
@@ -190,6 +207,9 @@ namespace Flappy_Bird
             }
         }
 
+        /// <summary>
+        /// Устанавливает случайную высоту для пары труб, создавая проход.
+        /// </summary>
         private void SetPipeHeight(PictureBox top, PictureBox bottom, Random rnd, int gap)
         {
             int minTopHeight = 65;
@@ -202,6 +222,10 @@ namespace Flappy_Bird
             bottom.Top = topHeight + gap;
             bottom.Height = this.ClientSize.Height - bottom.Top - 50;
         }
+
+        /// <summary>
+        /// Создает монетку в проходе между трубами.
+        /// </summary>
         private void SpawnCoin(int pipeIndex, int pipeLeft, int bottomPipeTop, int gapHeight)
         {
             if (currentCoin != null) return;
@@ -222,6 +246,10 @@ namespace Flappy_Bird
             this.Controls.Add(currentCoin);
             currentCoin.BringToFront();
         }
+
+        /// <summary>
+        /// Активирует случайный бонус (Щит, x2 очки, Мини-птица).
+        /// </summary>
         private void ActivateRandomBonus()
         {
             Random rnd = new Random();
@@ -258,7 +286,9 @@ namespace Flappy_Bird
             }
         }
 
-
+        /// <summary>
+        /// Главный игровой цикл (вызывается таймером). Обрабатывает физику, движение труб и бонусы.
+        /// </summary>
         private void timer1_Tick(object sender, EventArgs e)
         {
             birdVelocity += gravity;
@@ -401,6 +431,10 @@ namespace Flappy_Bird
             }
 
         }
+
+        /// <summary>
+        /// Обработчик конца игры. Останавливает таймер, музыку, выводит экран Game Over.
+        /// </summary>
         private void GameOver()
         {
             gameTimer.Stop();
@@ -470,6 +504,9 @@ namespace Flappy_Bird
             gravity = 1;
         }
 
+        /// <summary>
+        /// Обработчик кнопки "Играть снова". Сбрасывает состояние игры и запускает её заново.
+        /// </summary>
         private void button1_Click(object sender, EventArgs e)
         {
             pictureBox_GameOver.Visible=false;
@@ -509,7 +546,7 @@ namespace Flappy_Bird
             if (GlobalSettings.Current.Level == "Easy")
             {
                 gap = 150;
-                currentSpeed = 5;
+                currentSpeed = 5;   
             }
             else if (GlobalSettings.Current.Level == "Middle")
             {
@@ -529,7 +566,9 @@ namespace Flappy_Bird
             GlobalSound.Manager.StartMusic();
             gameTimer.Start();
         }
-
+        /// <summary>
+        /// Кнопка выхода в главное меню
+        /// </summary>
         private void button2_Click(object sender, EventArgs e)
         {
             Form1 f1 = new Form1();
@@ -537,6 +576,9 @@ namespace Flappy_Bird
             f1.Show();
         }
 
+        /// <summary>
+        /// Начальное сообщение при запуске игры
+        /// </summary>
         private void pictureBoxMessage_Click(object sender, EventArgs e)
         {
             IsGameStarted = true;
@@ -547,10 +589,16 @@ namespace Flappy_Bird
             GlobalSound.Manager.Play("fly");
         }
     }
+    /// <summary>
+    /// Глобальный статический класс для доступа к менеджеру звука.
+    /// </summary>
     public static class GlobalSound
     {
         public static SoundManager Manager = new SoundManager();
     }
+    /// <summary>
+    /// Глобальный статический класс для доступа ко всем параметрам.
+    /// </summary>
     public static class GlobalSettings
     {
         public static GameSettings Current = GameSettings.Load();
