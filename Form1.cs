@@ -17,11 +17,12 @@ namespace Flappy_Bird
         public Form1()
         {
             InitializeComponent();
-            if (GameSettings.Day == "Afternoon")
+            GlobalSound.Manager.StartMusic();
+            if (GlobalSettings.Current.Day == "Afternoon")
             {
                 this.BackgroundImage = Properties.Resources.background_day672;
             }
-            else if (GameSettings.Day == "Night")
+            else if (GlobalSettings.Current.Day == "Night")
             {
                 this.BackgroundImage = Properties.Resources.background_night;
             }
@@ -29,6 +30,7 @@ namespace Flappy_Bird
 
         private void button3_Click(object sender, EventArgs e)
         {
+            GlobalSound.Manager.StopMusic();
             Application.Exit();
         }
 
@@ -44,6 +46,11 @@ namespace Flappy_Bird
             Game ga = new Game();
             this.Hide();
             ga.ShowDialog();
+        }
+
+        private void Form1_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            GlobalSettings.Current.Save();
         }
     }
 }

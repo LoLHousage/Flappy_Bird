@@ -44,7 +44,7 @@ namespace Flappy_Bird
             effects.Clear();
             effectStreams.Clear();
 
-            int volume = GameSettings.Volume;
+            int volume = GlobalSettings.Current.Volume;
 
             // 1. ЗАГРУЗКА МУЗЫКИ
             string musicPath = Path.Combine(folderPath, "Fon_Music.wav");
@@ -156,7 +156,7 @@ namespace Flappy_Bird
 
         public void StartMusic()
         {
-            if (musicPlayer != null && GameSettings.Volume > 0)
+            if (musicPlayer != null && GlobalSettings.Current.Volume > 0)
             {
                 musicPlayer.PlayLooping();
                 isMusicPlaying = true;
@@ -174,7 +174,7 @@ namespace Flappy_Bird
 
         public void Play(string eventName)
         {
-            if (GameSettings.Volume <= 0) return;
+            if (GlobalSettings.Current.Volume <= 0) return;
             if (effects.TryGetValue(eventName, out SoundPlayer player))
             {
                 player.Play();

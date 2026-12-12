@@ -40,27 +40,27 @@ namespace Flappy_Bird
         public Game()
         {
             InitializeComponent();
-            if (GameSettings.Day == "Afternoon")
+            if (GlobalSettings.Current.Day == "Afternoon")
             {
                 this.BackgroundImage = Properties.Resources.background_day672;
             }
-            else if (GameSettings.Day == "Night")
+            else if (GlobalSettings.Current.Day == "Night")
             {
                 this.BackgroundImage = Properties.Resources.background_night;
             }
-            if (GameSettings.Level == "Easy")
+            if (GlobalSettings.Current.Level == "Easy")
             {
                 gap = 150;
                 currentSpeed = 5;
                 bonusTimer = 900;
             }
-            else if (GameSettings.Level == "Middle")
+            else if (GlobalSettings.Current.Level == "Middle")
             {
                 gap = 130;
                 currentSpeed = 6;
                 bonusTimer = 700;
             }
-            else if (GameSettings.Level == "Hard")
+            else if (GlobalSettings.Current.Level == "Hard")
             {
                 gap = 100;
                 currentSpeed = 8;
@@ -138,7 +138,7 @@ namespace Flappy_Bird
         }
         private void LoadBirdImages()
         {
-            if (GameSettings.BirdColor == "Yellow")
+            if (GlobalSettings.Current.BirdColor == "Yellow")
             {
                 birdUp = Properties.Resources.Image_1;
                 birdMid = Properties.Resources.Image_2;
@@ -227,17 +227,17 @@ namespace Flappy_Bird
             Random rnd = new Random();
             int bonusType = rnd.Next(1, 4); // 1, 2, 3
 
-            if (GameSettings.Level == "Easy") 
+            if (GlobalSettings.Current.Level == "Easy") 
             {
-                bonusTimer = 900;
+                bonusTimer = 400;
             }
-            else if (GameSettings.Level == "Middle") 
+            else if (GlobalSettings.Current.Level == "Middle") 
             { 
-                bonusTimer = 700; 
+                bonusTimer = 300; 
             }
-            else if (GameSettings.Level == "Hard") 
+            else if (GlobalSettings.Current.Level == "Hard") 
             { 
-                bonusTimer = 500;
+                bonusTimer = 200;
             }
 
             if (bonusType == 1)
@@ -407,7 +407,7 @@ namespace Flappy_Bird
             GlobalSound.Manager.StopMusic();
             GlobalSound.Manager.Play("die");
             pictureBox_GameOver.Left = (this.ClientSize.Width - pictureBox_GameOver.Width) / 2;
-            if (GameSettings.Language == "English")
+            if (GlobalSettings.Current.Language == "English")
             {
                 lblres.Text = "Your score:";
                 if (score < 5)
@@ -506,17 +506,17 @@ namespace Flappy_Bird
             pictureBox_bird.Width = originalBirdWidth;
             pictureBox_bird.Height = originalBirdHeight;
             pictureBox_bird.BackColor = Color.Transparent;
-            if (GameSettings.Level == "Easy")
+            if (GlobalSettings.Current.Level == "Easy")
             {
                 gap = 150;
                 currentSpeed = 5;
             }
-            else if (GameSettings.Level == "Middle")
+            else if (GlobalSettings.Current.Level == "Middle")
             {
                 gap = 130;
                 currentSpeed = 6;
             }
-            else if (GameSettings.Level == "Hard")
+            else if (GlobalSettings.Current.Level == "Hard")
             {
                 gap = 100;
                 currentSpeed = 8;
@@ -550,5 +550,9 @@ namespace Flappy_Bird
     public static class GlobalSound
     {
         public static SoundManager Manager = new SoundManager();
+    }
+    public static class GlobalSettings
+    {
+        public static GameSettings Current = GameSettings.Load();
     }
 }
