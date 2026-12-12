@@ -43,6 +43,8 @@ namespace Flappy_Bird
         public Game()
         {
             InitializeComponent();
+            this.DoubleBuffered = true;
+            lblScore.BringToFront();
             if (GlobalSettings.Current.Day == "Afternoon")
             {
                 this.BackgroundImage = Properties.Resources.background_day672;
@@ -74,7 +76,6 @@ namespace Flappy_Bird
             originalBirdWidth = pictureBox_bird.Width;
             originalBirdHeight = pictureBox_bird.Height;
             this.MouseDown += new MouseEventHandler(Game_MouseDown);
-            this.DoubleBuffered = true;
             pictureBox_GameOver.Visible = false;
             button1.Visible = false;
             button2.Visible = false;
@@ -197,7 +198,7 @@ namespace Flappy_Bird
 
                 this.Controls.Add(top);
                 this.Controls.Add(bottom);
-                //top.BringToFront(); //С этими параметрами столбцы не перекрываются, а как то разрезаются между текстом
+                //top.BringToFront();
                 //bottom.BringToFront();
 
                 topPipes.Add(top);
@@ -293,7 +294,6 @@ namespace Flappy_Bird
         {
             birdVelocity += gravity;
             pictureBox_bird.Top += birdVelocity;
-            lblScore.BringToFront();
             if (birdVelocity > 0)
             {
                 pictureBox_bird.Image = birdDown;
